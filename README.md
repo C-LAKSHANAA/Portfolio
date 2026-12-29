@@ -1,28 +1,118 @@
 # The Mercurial Monograph — Personal Portfolio
 
-An editorial, experimental personal portfolio built with **Vite, React, TypeScript, Tailwind CSS v4, and custom WebGL GLSL shaders**.
+An editorial, experimental personal portfolio built with **Vite, React, TypeScript, Tailwind CSS v4, and WebGL GLSL shaders**.
 
-## Features
+All personal details, projects, and media paths are managed from **one single file** (`src/data/portfolio.ts`) and **one organized folder** (`public/assets/`).
 
-- **Full-Screen Cinematic Hero:** Real-time WebGL raymarched Liquid Mercury centerpiece interwoven with editorial serif typography (`Instrument Serif`, `Cormorant Garamond`, `Plus Jakarta Sans`, `JetBrains Mono`) and a scroll-linked hero-to-index transition.
-- **4-Corner Architectural HUD:** Fixed navigation with active chapter tracking, live cursor coordinates, procedural Web Audio tactile soundscape toggle (`AUDIO: OFF/ON`), and Swiss grid X-Ray toggle (`GRID: SUBTLE/X-RAY`).
-- **Selected Works & Director's Cut Case Studies:** Hairline-ruled project index with floating liquid-chrome hover previews on desktop, inline generative previews on mobile, and deep-linked (`#work/<slug>`) case study modals with a `FINAL OUTPUT / BLUEPRINT X-RAY` toggle.
-- **Editorial About & Contact:** Two-column magazine-style profile spread, experience timeline, one-click email copy-to-clipboard, and reduced-motion (`prefers-reduced-motion`) support.
+---
 
-## Getting Started
+## Folder Structure
 
-```bash
-npm install
-npm run dev
+```text
+Portfolio/
+├── public/
+│   └── assets/
+│       ├── profile/    # Your portrait photo (e.g. profile-portrait.jpg)
+│       ├── projects/   # Project cover & gallery images
+│       ├── videos/     # Project demo videos (.mp4)
+│       ├── textures/   # Optional background textures
+│       ├── icons/      # Optional custom icons / favicons
+│       └── resume/     # Your CV / Resume PDF
+├── src/
+│   ├── data/
+│   │   └── portfolio.ts  <-- EDIT ALL YOUR CONTENT HERE
+│   ├── components/       # UI & WebGL components
+│   └── hooks/            # Motion, audio & scroll hooks
+└── index.html            # Browser tab title & SEO meta tags
 ```
 
-To create a production build:
+---
 
-```bash
-npm run build
+## How to Personalize Your Portfolio
+
+### 1. Where to Change Your Name
+Open `src/data/portfolio.ts` and find `PORTFOLIO_PROFILE` at the top:
+```ts
+name: '[YOUR NAME]',
+title: '[CREATIVE TECHNOLOGIST & DIGITAL ARCHITECT]',
+```
+Replace `[YOUR NAME]` and `[CREATIVE TECHNOLOGIST & DIGITAL ARCHITECT]` with your own name and title. Also update the `<title>` tag in `index.html` so your name appears in the browser tab.
+
+---
+
+### 2. Where to Change Your Profile Picture
+1. Save your portrait photo inside `public/assets/profile/` (for example, `profile-portrait.jpg`).
+2. In `src/data/portfolio.ts`, make sure `profileImage` matches your filename:
+   ```ts
+   profileImage: '/assets/profile/profile-portrait.jpg',
+   ```
+*(If no file is present yet, the site automatically displays an interactive metallic placeholder.)*
+
+---
+
+### 3. How to Add a New Project
+Open `src/data/portfolio.ts` and scroll down to `PROJECTS`. Copy one of the existing `{ ... }` project blocks, paste it into the array, and update its fields:
+- `number`: `'05'`
+- `slug`: `'project-five'` (must be unique, no spaces)
+- `code`: `'ARTIFACT // 05'`
+- `title`, `year`, `category`, `shortDescription`, `fullDescription`, `role`, `client`, `tools`, `outcomes`, `externalUrl`
+
+Saving the file automatically adds the project to the Selected Works index, hover previews, and Case Study modal.
+
+---
+
+### 4. How to Replace Project Images (and Videos)
+1. Place your project images inside `public/assets/projects/` (e.g., `project-01-cover.jpg`, `project-01-gallery-1.jpg`).
+2. Place any short looping `.mp4` demo videos inside `public/assets/videos/` (e.g., `project-01-reel.mp4`).
+3. Update `coverImage`, `galleryImages`, and `videoUrl` for that project in `src/data/portfolio.ts`.
+
+*(If an image or video hasn't been added yet, the site automatically renders an editorial fallback instead of a broken icon.)*
+
+---
+
+### 5. How to Update Your Experience, Education & Skills
+In `src/data/portfolio.ts`, edit these three lists inside `PORTFOLIO_PROFILE`:
+- `skills`: List of your core skills and capabilities.
+- `experience`: Array of `{ role, organization, period }` entries.
+- `education`: Array of `{ degree, institution, period }` entries.
+
+---
+
+### 6. How to Add Your Resume
+1. Place your PDF resume inside `public/assets/resume/` (for example, `your-name-resume.pdf`).
+2. In `src/data/portfolio.ts`, set:
+   ```ts
+   resumeUrl: '/assets/resume/your-name-resume.pdf',
+   ```
+Clicking **DOWNLOAD CV / RESUME ↗** in the About section will open/download your PDF automatically.
+
+---
+
+### 7. How to Change Social Links & Email
+In `src/data/portfolio.ts`, update `email` and `socials`:
+```ts
+email: 'you@yourdomain.com',
+socials: [
+  { label: 'X / Twitter', url: 'https://x.com/yourhandle' },
+  { label: 'GitHub', url: 'https://github.com/yourhandle' },
+  { label: 'LinkedIn', url: 'https://linkedin.com/in/yourhandle' },
+],
 ```
 
-## Customizing Placeholders
+---
 
-- **Personal Info, Projects, Experience & Socials:** Edit `src/data/portfolio.ts`.
-- **SEO & Metadata:** Update `<title>` and `<meta>` tags in `index.html`.
+### 8. How to Run the Website Locally
+1. Open a terminal in the project folder.
+2. Install dependencies (first time only):
+   ```bash
+   npm install
+   ```
+3. Start the local development server:
+   ```bash
+   npm run dev
+   ```
+4. Open the URL shown in the terminal (usually `http://localhost:5173/`) in your browser.
+5. To create a production build for deployment:
+   ```bash
+   npm run build
+   ```

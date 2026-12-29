@@ -46,7 +46,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
         ref={sectionRef}
         className="relative min-h-screen w-full flex flex-col justify-center items-center px-5 sm:px-10 overflow-hidden"
       >
-        {/* Real-Time WebGL Liquid Mercury Art Installation */}
+        <div
+          aria-hidden="true"
+          className="signal-aperture-line pointer-events-none absolute top-0 bottom-0 left-1/2 w-[1px] bg-[#D8DCE3]/50 origin-top z-30"
+        />
+
         <div
           ref={sculptureRef}
           className="absolute inset-0 flex items-center justify-center pointer-events-none transition-opacity duration-300"
@@ -54,7 +58,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
           <MercuryCanvas reducedMotion={reducedMotion} isVisible={isVisible} />
         </div>
 
-        {/* Gallery Plinth Framing Guides */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-8 sm:inset-x-20 top-24 bottom-24 border border-[#7A7D85]/10 hidden md:flex items-start justify-between p-4"
@@ -67,16 +70,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
           </span>
         </div>
 
-        {/* Monumental Editorial Typography Composition */}
         <div
           ref={typeRef}
           className="hero-reveal relative z-20 w-full max-w-[1440px] mx-auto pointer-events-none select-none py-24 sm:py-28"
         >
-          <div className="flex flex-col items-start md:items-center text-left md:text-center">
+          <div className="velocity-skew flex flex-col items-start md:items-center text-left md:text-center">
             <div className="flex items-center gap-3 mb-4 sm:mb-6">
               <span className="hidden sm:inline-block w-8 h-[1px] bg-[#7A7D85]/60" />
               <p className="font-mono-tech text-[10px] sm:text-xs tracking-[0.22em] uppercase text-[#D8DCE3]/85">
-                {PORTFOLIO_PROFILE.role}
+                {PORTFOLIO_PROFILE.title}
               </p>
               <span className="hidden sm:inline-block w-8 h-[1px] bg-[#7A7D85]/60" />
             </div>
@@ -96,7 +98,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
             </div>
           </div>
 
-          {/* Asymmetric Editorial Manifesto Anchor */}
           <div className="mt-12 sm:mt-20 grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
             <div className="md:col-span-5 md:col-start-1 border-l border-[#FF3E24] pl-4 sm:pl-5">
               <p className="text-sm sm:text-base text-[#EDEAE2]/85 leading-relaxed max-w-md font-light">
@@ -115,7 +116,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
         </div>
       </section>
 
-      {/* Choreographed Hero-to-Index Bridge */}
       <div className="relative w-full max-w-[1440px] mx-auto px-5 sm:px-10 py-6 flex items-center justify-between border-y border-[#7A7D85]/20 font-mono-tech text-[10px] tracking-[0.18em] uppercase text-[#7A7D85]">
         <span>01 // PROLOGUE COMPLETE</span>
         <span className="w-16 h-[1px] bg-[#FF3E24]/60 hidden sm:inline-block" />

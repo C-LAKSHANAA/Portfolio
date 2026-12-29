@@ -18,6 +18,7 @@ export function App() {
   const [xrayGrid, setXrayGrid] = useState(false);
   const [cursorLabel, setCursorLabel] = useState<string | null>(null);
   const [activeSection, setActiveSection] = useState<SectionChapter>('hero');
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
@@ -28,7 +29,6 @@ export function App() {
     toastTimerRef.current = window.setTimeout(() => setToastMessage(null), 2600);
   }, []);
 
-  // Sync URL hash for deep-linking case studies (#work/<slug>)
   useEffect(() => {
     const syncFromHash = () => {
       const hash = window.location.hash;
@@ -45,19 +45,61 @@ export function App() {
     return () => window.removeEventListener('hashchange', syncFromHash);
   }, []);
 
-  // Track active scroll chapter
   useEffect(() => {
+    const sectionIds: SectionChapter[] = [
+      'hero',
+      'selected-works',
+      'about-section',
+      'contact-section',
+    ];
+    if (!('IntersectionObserver' in window)) return;
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id as SectionChapter);
+          }
+        });
+      },
+      { rootMargin: '-35% 0px -45% 0px', threshold: 0 }
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) obs.observe(el);
+    });
+
+    return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let resetTimer: number | null = null;
+
     const onScroll = () => {
       const y = window.scrollY;
-      const h = window.innerHeight;
-      if (y < h * 0.55) setActiveSection('hero');
-      else if (y < h * 1.45) setActiveSection('selected-works');
-      else if (y < h * 2.4) setActiveSection('about-section');
-      else setActiveSection('contact-section');
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      setScrollProgress(Math.min(Math.max(y / maxScroll, 0), 1));
+
+      if (!reducedMotion) {
+        const delta = y - lastY;
+        const skew = Math.max(-1.6, Math.min(1.6, delta * 0.045));
+        document.documentElement.style.setProperty('--scroll-skew', `${skew.toFixed(2)}deg`);
+        if (resetTimer) window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          document.documentElement.style.setProperty('--scroll-skew', '0deg');
+        }, 120);
+      }
+      lastY = y;
     };
+
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (resetTimer) window.clearTimeout(resetTimer);
+    };
+  }, [reducedMotion]);
 
   const handleNavigate = useCallback(
     (id: SectionChapter) => {
@@ -105,10 +147,11 @@ export function App() {
   return (
     <div className="min-h-screen bg-[#0B0B0D] text-[#EDEAE2]">
       <AtmosphereLayer xrayGrid={xrayGrid} reducedMotion={reducedMotion} />
-      <ApertureCursor label={cursorLabel} />
+      <ApertureCursor label={cursorLabel} reducedMotion={reducedMotion} />
 
       <HudNavigation
         activeSection={activeSection}
+        scrollProgress={scrollProgress}
         xrayGrid={xrayGrid}
         onToggleXray={() => {
           setXrayGrid((prev) => !prev);
@@ -129,16 +172,18 @@ export function App() {
         />
         <AboutSection
           reducedMotion={reducedMotion}
-          onRequestCv={() => {
+          onResumeMissing={() => {
             playTick(540, 0.05);
-            showToast('CV DOSSIER PLACEHOLDER READY ↗');
+            showToast('ADD PDF TO public/assets/resume/ TO ENABLE DOWNLOAD');
           }}
         />
         <ContactSection
+          reducedMotion={reducedMotion}
           onCopyEmail={handleCopyEmail}
-          onSocialClick={(platform) => {
+          onCursorLabel={setCursorLabel}
+          onSocialPlaceholder={(platform) => {
             playTick(500, 0.04);
-            showToast(`${platform.toUpperCase()} LINK PLACEHOLDER`);
+            showToast(`SET ${platform.toUpperCase()} URL IN src/data/portfolio.ts`);
           }}
           onBackToTop={() => handleNavigate('hero')}
         />
@@ -151,9 +196,9 @@ export function App() {
         onNext={() => stepProject(1)}
         onPrev={() => stepProject(-1)}
         onTick={(freq) => playTick(freq, 0.04)}
+        onPlaceholderToast={showToast}
       />
 
-      {/* Toast Notification */}
       <div
         role="status"
         aria-live="polite"

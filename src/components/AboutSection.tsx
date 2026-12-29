@@ -1,12 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { PORTFOLIO_PROFILE } from '../data/portfolio';
+import { useInView } from '../hooks/useInView';
+import { ImageWithFallback } from './MediaWithFallback';
 
 interface AboutSectionProps {
   reducedMotion: boolean;
-  onRequestCv: () => void;
+  onResumeMissing: () => void;
 }
 
-export const AboutSection: React.FC<AboutSectionProps> = ({ reducedMotion, onRequestCv }) => {
+export const AboutSection: React.FC<AboutSectionProps> = ({ reducedMotion, onResumeMissing }) => {
+  const { ref: revealRef, inView } = useInView(0.08);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [visible, setVisible] = useState(false);
 
@@ -32,6 +35,13 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ reducedMotion, onReq
 
     let mx = 0.5;
     let my = 0.4;
+    let tabHidden = document.visibilityState === 'hidden';
+
+    const onVisibility = () => {
+      tabHidden = document.visibilityState === 'hidden';
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
     const onMove = (e: MouseEvent) => {
       mx = e.clientX / window.innerWidth;
       my = e.clientY / window.innerHeight;
@@ -40,7 +50,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ reducedMotion, onReq
 
     let rafId = 0;
     const draw = (now: number) => {
-      if (visible || reducedMotion) {
+      if ((visible && !tabHidden) || reducedMotion) {
         ctx.fillStyle = '#111216';
         ctx.fillRect(0, 0, pw, ph);
         const t = reducedMotion ? 0 : now * 0.0008;
@@ -74,14 +84,32 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ reducedMotion, onReq
     rafId = requestAnimationFrame(draw);
     return () => {
       cancelAnimationFrame(rafId);
+      document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('mousemove', onMove);
     };
   }, [visible, reducedMotion]);
 
+  const handleResumeClick = async () => {
+    try {
+      const res = await fetch(PORTFOLIO_PROFILE.resumeUrl, { method: 'HEAD' });
+      const contentType = res.headers.get('content-type') || '';
+      if (res.ok && !contentType.includes('text/html')) {
+        window.open(PORTFOLIO_PROFILE.resumeUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+    } catch {
+      // Fallback below
+    }
+    onResumeMissing();
+  };
+
   return (
     <section
       id="about-section"
-      className="relative w-full max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28 border-t border-[#7A7D85]/20"
+      ref={revealRef}
+      className={`relative w-full max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28 border-t border-[#7A7D85]/20 transition-all duration-700 ease-out ${
+        inView || reducedMotion ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+      }`}
     >
       <div className="flex items-center gap-2.5 font-mono-tech text-[11px] tracking-[0.18em] uppercase text-[#7A7D85] mb-10">
         <span className="w-1.5 h-1.5 bg-[#FF3E24] inline-block" />
@@ -89,13 +117,16 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ reducedMotion, onReq
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-        {/* Left Magazine Column */}
         <div className="lg:col-span-5 space-y-8">
           <div className="relative border border-[#D8DCE3]/30 bg-[#16171B] aspect-[4/5] w-full overflow-hidden">
-            <canvas ref={canvasRef} className="w-full h-full block" aria-hidden="true" />
+            <ImageWithFallback
+              src={PORTFOLIO_PROFILE.profileImage}
+              alt={`${PORTFOLIO_PROFILE.name} portrait`}
+              fallback={<canvas ref={canvasRef} className="w-full h-full block" aria-hidden="true" />}
+            />
             <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#0B0B0D] via-[#0B0B0D]/75 to-transparent flex items-end justify-between">
               <span className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#EDEAE2]">
-                [PROFILE PHOTOGRAPH PLACEHOLDER]
+                {PORTFOLIO_PROFILE.name} // PORTRAIT
               </span>
               <span className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#7A7D85]">
                 FIG. 01
@@ -108,16 +139,15 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ reducedMotion, onReq
               SKILLS &amp; CAPABILITIES
             </div>
             <div className="grid grid-cols-2 gap-y-2.5 gap-x-4 font-mono-tech text-xs text-[#EDEAE2]/85">
-              {PORTFOLIO_PROFILE.disciplines.map((item) => (
+              {PORTFOLIO_PROFILE.skills.map((item) => (
                 <div key={item}>{item}</div>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Right Magazine Column */}
         <div className="lg:col-span-7 space-y-10">
-          <blockquote className="font-editorial text-3xl sm:text-5xl text-[#EDEAE2] leading-[1.06] tracking-[-0.02em]">
+          <blockquote className="velocity-skew font-editorial text-3xl sm:text-5xl text-[#EDEAE2] leading-[1.06] tracking-[-0.02em]">
             “{PORTFOLIO_PROFILE.pullQuote}”
           </blockquote>
 
@@ -143,16 +173,33 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ reducedMotion, onReq
             </div>
           </div>
 
+          {/* Education */}
+          <div className="border-t border-[#7A7D85]/25 pt-6">
+            <div className="font-mono-tech text-[10px] tracking-[0.18em] uppercase text-[#7A7D85] mb-4">
+              EDUCATION
+            </div>
+            <div className="divide-y divide-[#7A7D85]/20 border-b border-[#7A7D85]/20 font-mono-tech text-xs">
+              {PORTFOLIO_PROFILE.education.map((edu, idx) => (
+                <div key={idx} className="py-3.5 flex flex-wrap justify-between gap-2">
+                  <span className="text-[#EDEAE2]">{edu.degree}</span>
+                  <span className="text-[#7A7D85]">
+                    {edu.institution} · {edu.period}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
           <div className="flex flex-wrap items-center gap-5 pt-2">
             <button
               type="button"
-              onClick={onRequestCv}
-              className="font-mono-tech text-xs tracking-[0.16em] uppercase border border-[#EDEAE2] px-5 py-3 text-[#EDEAE2] hover:bg-[#EDEAE2] hover:text-[#0B0B0D] transition-colors cursor-pointer"
+              onClick={handleResumeClick}
+              className="font-mono-tech text-xs tracking-[0.16em] uppercase border border-[#EDEAE2] px-5 py-3 text-[#EDEAE2] hover:bg-[#EDEAE2] hover:text-[#0B0B0D] active:translate-y-[1px] transition-all cursor-pointer"
             >
-              DOWNLOAD CV / DOSSIER [PLACEHOLDER] ↗
+              DOWNLOAD CV / RESUME ↗
             </button>
             <span className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#7A7D85]">
-              [UPDATED 2026]
+              [PDF DOSSIER]
             </span>
           </div>
         </div>
