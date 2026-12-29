@@ -128,6 +128,7 @@ export const HudNavigation: React.FC<HudNavigationProps> = ({
           <button
             type="button"
             aria-pressed={audioEnabled}
+            aria-label={audioEnabled ? 'Disable tactile audio' : 'Enable tactile audio'}
             onClick={onToggleAudio}
             className="text-[#7A7D85] hover:text-[#EDEAE2] active:translate-y-[1px] transition-all border border-[#7A7D85]/30 px-2 sm:px-2.5 py-1 bg-[#0B0B0D]/85 cursor-pointer"
           >
@@ -139,6 +140,7 @@ export const HudNavigation: React.FC<HudNavigationProps> = ({
           <button
             type="button"
             aria-pressed={xrayGrid}
+            aria-label={xrayGrid ? 'Switch architectural grid to subtle' : 'Switch architectural grid to X-Ray'}
             onClick={onToggleXray}
             className="text-[#7A7D85] hover:text-[#EDEAE2] active:translate-y-[1px] transition-all border border-[#7A7D85]/30 px-2 sm:px-2.5 py-1 bg-[#0B0B0D]/85 cursor-pointer"
           >

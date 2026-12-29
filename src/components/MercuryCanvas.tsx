@@ -12,7 +12,8 @@ const VS_SOURCE = `
   }
 `;
 
-const FS_SOURCE = `
+function createFragmentShader(steps: number): string {
+  return `
   precision highp float;
   uniform vec2 u_resolution;
   uniform float u_time;
@@ -75,10 +76,10 @@ const FS_SOURCE = `
 
     float t = 0.0;
     bool hit = false;
-    for (int i = 0; i < 56; i++) {
+    for (int i = 0; i < ${steps}; i++) {
       vec3 p = ro + rd * t;
       float d = map(p);
-      if (d < 0.0016) { hit = true; break; }
+      if (d < 0.0018) { hit = true; break; }
       if (t > 4.6) break;
       t += d * 0.88;
     }
@@ -114,6 +115,7 @@ const FS_SOURCE = `
     gl_FragColor = vec4(col, 0.98);
   }
 `;
+}
 
 export const MercuryCanvas: React.FC<MercuryCanvasProps> = ({ reducedMotion, isVisible }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -123,17 +125,23 @@ export const MercuryCanvas: React.FC<MercuryCanvasProps> = ({ reducedMotion, isV
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const gl = canvas.getContext('webgl', { alpha: true, antialias: true, powerPreference: 'high-performance' });
+    const gl = canvas.getContext('webgl', {
+      alpha: true,
+      antialias: true,
+      powerPreference: 'high-performance',
+    });
     if (!gl) return;
 
+    const isMobile = window.innerWidth < 768;
     let mouseX = 0.5;
     let mouseY = 0.5;
     let targetX = 0.5;
     let targetY = 0.5;
     let tabHidden = document.visibilityState === 'hidden';
+    let contextLost = false;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.35);
+      const dpr = window.innerWidth < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 1.35);
       canvas.width = Math.floor(window.innerWidth * dpr);
       canvas.height = Math.floor(window.innerHeight * dpr);
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -145,6 +153,12 @@ export const MercuryCanvas: React.FC<MercuryCanvasProps> = ({ reducedMotion, isV
       tabHidden = document.visibilityState === 'hidden';
     };
     document.addEventListener('visibilitychange', onVisibility);
+
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      contextLost = true;
+    };
+    canvas.addEventListener('webglcontextlost', onContextLost);
 
     const onMove = (e: MouseEvent) => {
       targetX = e.clientX / window.innerWidth;
@@ -161,7 +175,7 @@ export const MercuryCanvas: React.FC<MercuryCanvasProps> = ({ reducedMotion, isV
     };
 
     const vs = compile(gl.VERTEX_SHADER, VS_SOURCE);
-    const fs = compile(gl.FRAGMENT_SHADER, FS_SOURCE);
+    const fs = compile(gl.FRAGMENT_SHADER, createFragmentShader(isMobile ? 38 : 56));
     const prog = gl.createProgram();
     if (!prog || !vs || !fs) return;
     gl.attachShader(prog, vs);
@@ -188,7 +202,7 @@ export const MercuryCanvas: React.FC<MercuryCanvasProps> = ({ reducedMotion, isV
     let rafId = 0;
 
     const render = (now: number) => {
-      if (visibleRef.current && !tabHidden) {
+      if (visibleRef.current && !tabHidden && !contextLost) {
         mouseX += (targetX - mouseX) * 0.055;
         mouseY += (targetY - mouseY) * 0.055;
         gl.clearColor(0, 0, 0, 0);
@@ -209,6 +223,7 @@ export const MercuryCanvas: React.FC<MercuryCanvasProps> = ({ reducedMotion, isV
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
       document.removeEventListener('visibilitychange', onVisibility);
+      canvas.removeEventListener('webglcontextlost', onContextLost);
       window.removeEventListener('mousemove', onMove);
     };
   }, [reducedMotion]);

@@ -24,6 +24,7 @@ export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
       src={src}
       alt={alt}
       loading="lazy"
+      decoding="async"
       onError={() => setFailed(true)}
       className={className}
     />
@@ -54,6 +55,7 @@ export const VideoWithFallback: React.FC<VideoWithFallbackProps> = ({
       loop
       muted
       playsInline
+      preload="metadata"
       onError={() => setFailed(true)}
       className={className}
     />

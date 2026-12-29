@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { PORTFOLIO_PROFILE, PROJECTS, ProjectItem } from './data/portfolio';
 import { useReducedMotion } from './hooks/useReducedMotion';
 import { useTactileAudio } from './hooks/useTactileAudio';
@@ -7,9 +7,12 @@ import { ApertureCursor } from './components/ApertureCursor';
 import { HudNavigation, SectionChapter } from './components/HudNavigation';
 import { HeroSection } from './components/HeroSection';
 import { SelectedWorksSection } from './components/SelectedWorksSection';
-import { CaseStudyModal } from './components/CaseStudyModal';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
+
+const CaseStudyModal = lazy(() =>
+  import('./components/CaseStudyModal').then((m) => ({ default: m.CaseStudyModal }))
+);
 
 export function App() {
   const reducedMotion = useReducedMotion();
@@ -22,6 +25,7 @@ export function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+  const lastFocusedRef = useRef<HTMLElement | null>(null);
 
   const showToast = useCallback((msg: string) => {
     setToastMessage(msg);
@@ -112,6 +116,7 @@ export function App() {
 
   const openProject = useCallback(
     (project: ProjectItem) => {
+      lastFocusedRef.current = document.activeElement as HTMLElement | null;
       playTick(520, 0.05);
       setSelectedProject(project);
       window.history.replaceState(null, '', `#work/${project.slug}`);
@@ -123,6 +128,7 @@ export function App() {
     playTick(320, 0.04);
     setSelectedProject(null);
     window.history.replaceState(null, '', '#selected-works');
+    lastFocusedRef.current?.focus();
   }, [playTick]);
 
   const stepProject = useCallback(
@@ -146,6 +152,13 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#0B0B0D] text-[#EDEAE2]">
+      <a
+        href="#selected-works"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-[#EDEAE2] focus:text-[#0B0B0D] focus:px-4 focus:py-2 focus:font-mono-tech focus:text-xs focus:uppercase"
+      >
+        Skip to selected works
+      </a>
+
       <AtmosphereLayer xrayGrid={xrayGrid} reducedMotion={reducedMotion} />
       <ApertureCursor label={cursorLabel} reducedMotion={reducedMotion} />
 
@@ -189,15 +202,17 @@ export function App() {
         />
       </main>
 
-      <CaseStudyModal
-        project={selectedProject}
-        reducedMotion={reducedMotion}
-        onClose={closeProject}
-        onNext={() => stepProject(1)}
-        onPrev={() => stepProject(-1)}
-        onTick={(freq) => playTick(freq, 0.04)}
-        onPlaceholderToast={showToast}
-      />
+      <Suspense fallback={null}>
+        <CaseStudyModal
+          project={selectedProject}
+          reducedMotion={reducedMotion}
+          onClose={closeProject}
+          onNext={() => stepProject(1)}
+          onPrev={() => stepProject(-1)}
+          onTick={(freq) => playTick(freq, 0.04)}
+          onPlaceholderToast={showToast}
+        />
+      </Suspense>
 
       <div
         role="status"

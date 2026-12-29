@@ -8,17 +8,28 @@
       name="description"
       content="Portfolio of [YOUR NAME] — [CREATIVE TECHNOLOGIST &amp; DIGITAL ARCHITECT]. Experimental digital architecture, tactile WebGL interfaces, and editorial web systems."
     />
+    <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0B0B0D" />
+    <link rel="canonical" href="https://yourdomain.com/" />
 
-    <!-- Open Graph / Social -->
+    <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yourdomain.com/" />
     <meta property="og:title" content="[YOUR NAME] — The Mercurial Monograph" />
     <meta
       property="og:description"
       content="Experimental digital architecture, tactile WebGL interfaces, and cinema-grade web systems."
     />
+    <meta property="og:image" content="https://yourdomain.com/assets/og-preview.jpg" />
+
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="[YOUR NAME] — The Mercurial Monograph" />
+    <meta
+      name="twitter:description"
+      content="Experimental digital architecture, tactile WebGL interfaces, and cinema-grade web systems."
+    />
+    <meta name="twitter:image" content="https://yourdomain.com/assets/og-preview.jpg" />
 
     <!-- Inline SVG Favicon -->
     <link
@@ -27,13 +38,25 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0B0D'/%3E%3Crect x='1' y='1' width='30' height='30' fill='none' stroke='%237A7D85' stroke-opacity='0.4'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23FF3E24'/%3E%3C/svg%3E"
     />
 
-    <!-- Editorial Typography -->
+    <!-- Editorial Typography (display=swap for non-blocking render) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "[YOUR NAME]",
+        "jobTitle": "[CREATIVE TECHNOLOGIST & DIGITAL ARCHITECT]",
+        "url": "https://yourdomain.com/",
+        "email": "mailto:email@yourdomain.com"
+      }
+    </script>
   </head>
   <body class="bg-[#0B0B0D] text-[#EDEAE2] selection:bg-[#FF3E24] selection:text-[#0B0B0D]">
     <div id="root"></div>
