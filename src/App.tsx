@@ -2,8 +2,6 @@ import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { PORTFOLIO_PROFILE, PROJECTS, ProjectItem } from './data/portfolio';
 import { useReducedMotion } from './hooks/useReducedMotion';
 import { useTactileAudio } from './hooks/useTactileAudio';
-import { AtmosphereLayer } from './components/AtmosphereLayer';
-import { ApertureCursor } from './components/ApertureCursor';
 import { HudNavigation, SectionChapter } from './components/HudNavigation';
 import { HeroSection } from './components/HeroSection';
 import { SelectedWorksSection } from './components/SelectedWorksSection';
@@ -16,12 +14,9 @@ const CaseStudyModal = lazy(() =>
 
 export function App() {
   const reducedMotion = useReducedMotion();
-  const { audioEnabled, toggleAudio, playTick } = useTactileAudio();
+  const { playTick } = useTactileAudio();
 
-  const [xrayGrid, setXrayGrid] = useState(false);
-  const [cursorLabel, setCursorLabel] = useState<string | null>(null);
   const [activeSection, setActiveSection] = useState<SectionChapter>('hero');
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
@@ -83,8 +78,6 @@ export function App() {
 
     const onScroll = () => {
       const y = window.scrollY;
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      setScrollProgress(Math.min(Math.max(y / maxScroll, 0), 1));
 
       if (!reducedMotion) {
         const delta = y - lastY;
@@ -141,17 +134,25 @@ export function App() {
     [selectedProject, openProject]
   );
 
-  const handleCopyEmail = useCallback(() => {
+  const handleCopyEmail = useCallback(async () => {
     const cleanEmail = PORTFOLIO_PROFILE.email.replace(/^\[|\]$/g, '');
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(cleanEmail).catch(() => {});
+    if (!navigator.clipboard) {
+      showToast('CLIPBOARD UNAVAILABLE — PLEASE COPY THE EMAIL MANUALLY');
+      return false;
     }
-    playTick(660, 0.05);
-    showToast('EMAIL COPIED TO CLIPBOARD ✓');
+    try {
+      await navigator.clipboard.writeText(cleanEmail);
+      playTick(660, 0.05);
+      showToast('EMAIL COPIED TO CLIPBOARD ✓');
+      return true;
+    } catch {
+      showToast('COULD NOT COPY EMAIL — PLEASE COPY IT MANUALLY');
+      return false;
+    }
   }, [playTick, showToast]);
 
   return (
-    <div className="min-h-screen bg-[#0B0B0D] text-[#EDEAE2]">
+    <div className="site-shell min-h-screen">
       <a
         href="#selected-works"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-[#EDEAE2] focus:text-[#0B0B0D] focus:px-4 focus:py-2 focus:font-mono-tech focus:text-xs focus:uppercase"
@@ -159,28 +160,16 @@ export function App() {
         Skip to selected works
       </a>
 
-      <AtmosphereLayer xrayGrid={xrayGrid} reducedMotion={reducedMotion} />
-      <ApertureCursor label={cursorLabel} reducedMotion={reducedMotion} />
-
       <HudNavigation
         activeSection={activeSection}
-        scrollProgress={scrollProgress}
-        xrayGrid={xrayGrid}
-        onToggleXray={() => {
-          setXrayGrid((prev) => !prev);
-          playTick(480, 0.04);
-        }}
-        audioEnabled={audioEnabled}
-        onToggleAudio={toggleAudio}
         onNavigate={handleNavigate}
       />
 
       <main className="relative z-20">
-        <HeroSection reducedMotion={reducedMotion} />
+        <HeroSection onSelectProject={openProject} />
         <SelectedWorksSection
           reducedMotion={reducedMotion}
           onSelectProject={openProject}
-          onCursorLabel={setCursorLabel}
           onHoverTick={() => playTick(440, 0.025)}
         />
         <AboutSection
@@ -193,7 +182,6 @@ export function App() {
         <ContactSection
           reducedMotion={reducedMotion}
           onCopyEmail={handleCopyEmail}
-          onCursorLabel={setCursorLabel}
           onSocialPlaceholder={(platform) => {
             playTick(500, 0.04);
             showToast(`SET ${platform.toUpperCase()} URL IN src/data/portfolio.ts`);
@@ -217,12 +205,13 @@ export function App() {
       <div
         role="status"
         aria-live="polite"
-        className={`fixed bottom-20 right-4 sm:right-9 z-[80] bg-[#16171B] border border-[#D8DCE3]/45 px-4 py-2.5 font-mono-tech text-xs tracking-[0.12em] uppercase text-[#EDEAE2] transition-all duration-300 ${
+        className={`fixed bottom-20 right-4 sm:right-9 z-[80] bg-[#261d16] border border-[#bd926f]/45 px-4 py-2.5 font-mono-tech text-xs tracking-[0.12em] uppercase text-[#f1e9dc] transition-all duration-300 ${
           toastMessage ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3 pointer-events-none'
         }`}
       >
         {toastMessage}
       </div>
+      <div className="site-grain" aria-hidden="true" />
     </div>
   );
 }

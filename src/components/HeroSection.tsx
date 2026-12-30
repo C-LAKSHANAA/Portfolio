@@ -1,126 +1,105 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { PORTFOLIO_PROFILE } from '../data/portfolio';
-import { MercuryCanvas } from './MercuryCanvas';
+import React from 'react';
+import { PORTFOLIO_PROFILE, PROJECTS, ProjectItem } from '../data/portfolio';
+import { ImageWithFallback } from './MediaWithFallback';
 
 interface HeroSectionProps {
-  reducedMotion: boolean;
+  onSelectProject: (project: ProjectItem) => void;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const sculptureRef = useRef<HTMLDivElement | null>(null);
-  const typeRef = useRef<HTMLDivElement | null>(null);
-  const [isVisible, setIsVisible] = useState(true);
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || !('IntersectionObserver' in window)) return;
-    const obs = new IntersectionObserver(
-      (entries) => setIsVisible(entries[0].isIntersecting),
-      { threshold: 0.02 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (reducedMotion) return;
-    const onScroll = () => {
-      const progress = Math.min(Math.max(window.scrollY / (window.innerHeight * 0.85), 0), 1);
-      if (sculptureRef.current) {
-        sculptureRef.current.style.opacity = String(1 - progress * 0.85);
-      }
-      if (typeRef.current) {
-        typeRef.current.style.transform = `translateY(${progress * 28}px)`;
-        typeRef.current.style.opacity = String(1 - progress * 0.65);
-      }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [reducedMotion]);
-
+export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectProject }) => {
   return (
-    <>
-      <section
-        id="hero"
-        ref={sectionRef}
-        className="relative min-h-screen w-full flex flex-col justify-center items-center px-5 sm:px-10 overflow-hidden"
-      >
-        <div
-          aria-hidden="true"
-          className="signal-aperture-line pointer-events-none absolute top-0 bottom-0 left-1/2 w-[1px] bg-[#D8DCE3]/50 origin-top z-30"
-        />
+    <section id="hero" className="portfolio-frame">
+      <div className="hero-left">
+        <div className="hero-image-wrap">
+          <img
+            className="hero-image"
+            src={PORTFOLIO_PROFILE.profileImage}
+            alt="Portrait placeholder in golden-hour light"
+            fetchPriority="high"
+          />
+        </div>
+        <div className="hero-shade" aria-hidden="true" />
 
-        <div
-          ref={sculptureRef}
-          className="absolute inset-0 flex items-center justify-center pointer-events-none transition-opacity duration-300"
-        >
-          <MercuryCanvas reducedMotion={reducedMotion} isVisible={isVisible} />
+        <div className="hero-copy">
+          <p className="hero-kicker">
+            <span>{PORTFOLIO_PROFILE.title}</span><i />
+          </p>
+          <h1 className="hero-headline">
+            Stories<br />Beyond<br /><em>Ordinary.</em>
+          </h1>
+          <a className="hero-explore" href="#selected-works">
+            <span className="hero-explore-icon" aria-hidden="true">→</span>
+            <span>Explore<br />our work</span>
+          </a>
         </div>
 
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-8 sm:inset-x-20 top-24 bottom-24 border border-[#7A7D85]/10 hidden md:flex items-start justify-between p-4"
-        >
-          <span className="font-mono-tech text-[9px] tracking-[0.2em] uppercase text-[#7A7D85]/70">
-            FIG. 00 // LIQUID MONOLITH
-          </span>
-          <span className="font-mono-tech text-[9px] tracking-[0.2em] uppercase text-[#7A7D85]/70">
-            EDITION 2026
-          </span>
+        <div className="hero-photo-note">
+          <span>People</span><span>Places</span><span>Perspectives</span>
         </div>
-
-        <div
-          ref={typeRef}
-          className="hero-reveal relative z-20 w-full max-w-[1440px] mx-auto pointer-events-none select-none py-24 sm:py-28"
-        >
-          <div className="velocity-skew flex flex-col items-start md:items-center text-left md:text-center">
-            <div className="flex items-center gap-3 mb-4 sm:mb-6">
-              <span className="hidden sm:inline-block w-8 h-[1px] bg-[#7A7D85]/60" />
-              <p className="font-mono-tech text-[10px] sm:text-xs tracking-[0.22em] uppercase text-[#D8DCE3]/85">
-                {PORTFOLIO_PROFILE.title}
-              </p>
-              <span className="hidden sm:inline-block w-8 h-[1px] bg-[#7A7D85]/60" />
-            </div>
-
-            <h1 className="hero-title-layer font-editorial font-normal leading-[0.86] tracking-[-0.03em] text-[#EDEAE2] text-[clamp(3.1rem,11vw,10.5rem)] uppercase">
-              {PORTFOLIO_PROFILE.name}
-            </h1>
-
-            <div className="hero-title-layer mt-3 sm:mt-4 flex flex-wrap items-center justify-start md:justify-center gap-x-3 sm:gap-x-6 gap-y-1">
-              <span className="font-editorial italic text-[#D8DCE3] text-[clamp(1.85rem,5.2vw,5rem)] leading-none tracking-[-0.02em]">
-                {PORTFOLIO_PROFILE.monographTitle}
-              </span>
-              <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-[#FF3E24] inline-block" />
-              <span className="font-editorial text-[#EDEAE2] text-[clamp(1.85rem,5.2vw,5rem)] leading-none tracking-[-0.02em] uppercase">
-                {PORTFOLIO_PROFILE.monographSubtitle}
-              </span>
-            </div>
-          </div>
-
-          <div className="mt-12 sm:mt-20 grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
-            <div className="md:col-span-5 md:col-start-1 border-l border-[#FF3E24] pl-4 sm:pl-5">
-              <p className="text-sm sm:text-base text-[#EDEAE2]/85 leading-relaxed max-w-md font-light">
-                {PORTFOLIO_PROFILE.intro}
-              </p>
-            </div>
-            <div className="md:col-span-4 md:col-start-9 text-left md:text-right font-mono-tech text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-[#7A7D85]">
-              <div>
-                BASED IN {PORTFOLIO_PROFILE.location} · {PORTFOLIO_PROFILE.timezone}
-              </div>
-              <div className="text-[#EDEAE2] mt-1.5">
-                AVAILABLE FOR {PORTFOLIO_PROFILE.availability}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div className="relative w-full max-w-[1440px] mx-auto px-5 sm:px-10 py-6 flex items-center justify-between border-y border-[#7A7D85]/20 font-mono-tech text-[10px] tracking-[0.18em] uppercase text-[#7A7D85]">
-        <span>01 // PROLOGUE COMPLETE</span>
-        <span className="w-16 h-[1px] bg-[#FF3E24]/60 hidden sm:inline-block" />
-        <span>ENTERING 02 // ARCHIVE</span>
       </div>
-    </>
+
+      <aside className="story-rail" aria-label="Selected projects">
+        <div className="rail-heading">
+          <span className="rail-eyebrow">A selection / 01—03</span>
+          <h2>Visual stories<br />for <em>real life.</em></h2>
+        </div>
+        <div className="rail-projects">
+          {PROJECTS.slice(0, 3).map((project) => (
+            <button
+              className="rail-project"
+              key={project.slug}
+              type="button"
+              onClick={() => onSelectProject(project)}
+              aria-label={`Open ${project.title} case study`}
+            >
+              <ImageWithFallback
+                src={project.coverImage}
+                alt=""
+                className="rail-project-image"
+                fallback={<span className="rail-project-fallback" />}
+              />
+              <span className="rail-project-number">{project.number}</span>
+              <span className="rail-project-caption">
+                <span>{project.category.split(' · ')[0]}</span>
+                <span aria-hidden="true">⟶</span>
+              </span>
+            </button>
+          ))}
+        </div>
+        <a className="rail-contact" href="#contact-section">
+          <span>Let&apos;s create<br />something meaningful.</span>
+          <span className="rail-contact-arrow" aria-hidden="true">→</span>
+        </a>
+      </aside>
+
+      <div className="editorial-strip">
+        <div className="strip-copy">
+          <p className="strip-kicker">Turning moments<br />into meaning</p>
+          <span className="strip-rule" />
+          <p>{PORTFOLIO_PROFILE.intro}</p>
+        </div>
+        <div className="strip-photo strip-photo-one">
+          <ImageWithFallback
+            src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=700&q=82"
+            alt="Sunlit portrait, placeholder image"
+            className="strip-image"
+            fallback={<span className="rail-project-fallback" />}
+          />
+        </div>
+        <div className="strip-photo strip-photo-two">
+          <ImageWithFallback
+            src={PROJECTS[3].coverImage}
+            alt="Sunlit landscape, placeholder image"
+            className="strip-image"
+            fallback={<span className="rail-project-fallback" />}
+          />
+        </div>
+        <div className="strip-stamp" aria-label="Independent creative practice, established 2020">
+          <span>Independent practice</span>
+          <i />
+          <span>Est. 2020</span>
+        </div>
+      </div>
+    </section>
   );
 };

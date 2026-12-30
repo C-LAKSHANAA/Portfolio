@@ -1,6 +1,6 @@
-# The Mercurial Monograph — Personal Portfolio
+# Independent Creative Practice — Personal Portfolio
 
-An editorial, experimental personal portfolio built with **Vite, React, TypeScript, Tailwind CSS v4, and WebGL GLSL shaders**.
+An editorial, photography-led personal portfolio built with **Vite, React, TypeScript, and Tailwind CSS v4**. Its visual direction uses warm, cinematic photography, expressive serif typography, and restrained motion.
 
 All personal details, projects, and media paths are managed from **one single file** (`src/data/portfolio.ts`) and **one organized folder** (`public/assets/`).
 
@@ -21,7 +21,7 @@ Portfolio/
 ├── src/
 │   ├── data/
 │   │   └── portfolio.ts  <-- EDIT ALL YOUR CONTENT HERE
-│   ├── components/       # UI & WebGL components
+│   ├── components/       # Portfolio sections, navigation & case studies
 │   └── hooks/            # Motion, audio & scroll hooks
 └── index.html            # Browser tab title & SEO meta tags
 ```
@@ -34,9 +34,9 @@ Portfolio/
 Open `src/data/portfolio.ts` and find `PORTFOLIO_PROFILE` at the top:
 ```ts
 name: '[YOUR NAME]',
-title: '[CREATIVE TECHNOLOGIST & DIGITAL ARCHITECT]',
+title: '[CREATIVE DIRECTION & DIGITAL DESIGN]',
 ```
-Replace `[YOUR NAME]` and `[CREATIVE TECHNOLOGIST & DIGITAL ARCHITECT]` with your own name and title. Also update the `<title>` tag in `index.html` so your name appears in the browser tab.
+Replace the placeholders with your own name and title. Also update the `<title>` tag in `index.html` so your name appears in the browser tab.
 
 ---
 
@@ -46,7 +46,7 @@ Replace `[YOUR NAME]` and `[CREATIVE TECHNOLOGIST & DIGITAL ARCHITECT]` with you
    ```ts
    profileImage: '/assets/profile/profile-portrait.jpg',
    ```
-*(If no file is present yet, the site automatically displays an interactive metallic placeholder.)*
+The current portrait is a remote placeholder image. Replace `profileImage` with your own local path or image URL.
 
 ---
 
@@ -57,7 +57,7 @@ Open `src/data/portfolio.ts` and scroll down to `PROJECTS`. Copy one of the exis
 - `code`: `'ARTIFACT // 05'`
 - `title`, `year`, `category`, `shortDescription`, `fullDescription`, `role`, `client`, `tools`, `outcomes`, `externalUrl`
 
-Saving the file automatically adds the project to the Selected Works index, hover previews, and Case Study modal.
+Saving the file automatically adds the project to the staggered Selected Work gallery and Case Study modal.
 
 ---
 
@@ -66,7 +66,7 @@ Saving the file automatically adds the project to the Selected Works index, hove
 2. Place any short looping `.mp4` demo videos inside `public/assets/videos/` (e.g., `project-01-reel.mp4`).
 3. Update `coverImage`, `galleryImages`, and `videoUrl` for that project in `src/data/portfolio.ts`.
 
-*(If an image or video hasn't been added yet, the site automatically renders an editorial fallback instead of a broken icon.)*
+4. Use local paths such as `/assets/projects/project-01-cover.jpg` in `coverImage` and `galleryImages`. The current portfolio uses remote Unsplash image URLs as visual placeholders. Missing images display a warm-toned fallback.
 
 ---
 

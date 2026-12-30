@@ -1,5 +1,3 @@
-export type ArtworkType = 'topography' | 'constructivist' | 'wireframe3d' | 'slitscan';
-
 export interface ProjectGalleryImage {
   src: string;
   caption: string;
@@ -23,7 +21,6 @@ export interface ProjectItem {
   videoUrl: string;
   outcomes: string[];
   externalUrl: string;
-  artworkType: ArtworkType;
 }
 
 export interface ExperienceItem {
@@ -52,11 +49,9 @@ export interface SocialLinkItem {
 export const PORTFOLIO_PROFILE = {
   // 1. Identity & Hero
   name: '[YOUR NAME]',
-  title: '[CREATIVE TECHNOLOGIST & DIGITAL ARCHITECT]',
-  monographTitle: 'Mercurial',
-  monographSubtitle: 'Monograph',
+  title: '[CREATIVE DIRECTION & DIGITAL DESIGN]',
   intro:
-    '[Short editorial introduction placeholder — crafting experimental digital architecture, tactile WebGL interfaces, and cinema-grade web systems.]',
+    '[An independent creative practice shaping distinctive identities and digital experiences.]',
 
   // 2. Location, Availability & Contact
   location: '[CITY, COUNTRY]',
@@ -65,7 +60,7 @@ export const PORTFOLIO_PROFILE = {
   email: 'email@yourdomain.com',
 
   // 3. Profile Image & Resume (place files in public/assets/...)
-  profileImage: '/assets/profile/profile-portrait.jpg',
+  profileImage: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1600&q=88',
   resumeUrl: '/assets/resume/your-name-resume.pdf',
 
   // 4. Social Links (replace '#' with your real https:// URLs)
@@ -77,20 +72,20 @@ export const PORTFOLIO_PROFILE = {
 
   // 5. About Section Copy
   pullQuote:
-    '[Placeholder manifesto: Treating the browser not as a document, but as a tactile sculptural medium where typography and physics converge.]',
+    '[Placeholder point of view: Make thoughtful ideas impossible to mistake, and impossible to forget.]',
   bioParagraphs: [
-    '[Extended bio paragraph 01: Describe your multidisciplinary background, obsession with craft, and how you bridge editorial visual design with experimental front-end engineering.]',
-    '[Extended bio paragraph 02: Highlight collaborations with ambitious studios, founders, and cultural institutions—creating memorable digital flagship experiences.]',
+    '[Extended bio paragraph 01: Introduce your creative practice, the ideas that shape your work, and how you bring a distinct point of view to every brief.]',
+    '[Extended bio paragraph 02: Share the studios, founders, and cultural voices you collaborate with to create enduring identities and digital experiences.]',
   ],
 
   // 6. Skills & Capabilities
   skills: [
-    '01 · Art Direction',
-    '02 · WebGL / GLSL',
-    '03 · Design Systems',
-    '04 · Kinetic Type',
-    '05 · Spatial UI',
-    '06 · Motion Architecture',
+    '01 · Creative Direction',
+    '02 · Visual Identity',
+    '03 · Digital Design',
+    '04 · Editorial Systems',
+    '05 · Motion Direction',
+    '06 · Campaigns',
   ],
 
   // 7. Professional Experience Timeline
@@ -136,25 +131,25 @@ export const PROJECTS: ProjectItem[] = [
     code: 'ARTIFACT // 01',
     title: '[PROJECT TITLE ONE]',
     year: '2026',
-    category: 'Interactive · Topographic Shader',
+    category: 'Architecture · Digital Editorial',
     shortDescription:
-      '[Placeholder summary: An experimental WebGL terrain synthesizer translating real-time telemetry into sculptural monochrome elevation contours.]',
+      '[Placeholder summary: A visual story for a forward-thinking architecture practice, pairing precise imagery with an expressive digital point of view.]',
     fullDescription: [
-      '[Case study paragraph 01: Describe the core creative or technical challenge solved in this project.]',
-      '[Case study paragraph 02: Detail the visual system, shader pipeline, typography, and interaction design crafted for this project.]',
+      '[Case study paragraph 01: Describe the creative challenge, the audience, and the idea that shaped this project.]',
+      '[Case study paragraph 02: Detail the art direction, image language, typography, and digital experience developed for the story.]',
     ],
-    role: '[Lead Creative Technologist]',
+    role: '[Creative Director]',
     client: '[CLIENT / STUDIO PLACEHOLDER]',
-    tools: ['WebGL', 'GLSL', 'TypeScript', 'React'],
-    coverImage: '/assets/projects/project-01-cover.jpg',
+    tools: ['Art Direction', 'Identity', 'Digital Design', 'Motion'],
+    coverImage: 'https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1800&q=85',
     galleryImages: [
       {
-        src: '/assets/projects/project-01-gallery-1.jpg',
+        src: 'https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1200&q=80',
         caption: 'FIG. 01A — Primary full-bleed interface composition',
         placeholderLabel: '[IMAGE PLACEHOLDER 01A // HERO PLATE]',
       },
       {
-        src: '/assets/projects/project-01-gallery-2.jpg',
+        src: 'https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1200&q=80',
         caption: 'FIG. 01B — Detail & typographic system study',
         placeholderLabel: '[IMAGE PLACEHOLDER 01B // DETAIL PLATE]',
       },
@@ -165,7 +160,6 @@ export const PROJECTS: ProjectItem[] = [
       '[Outcome Placeholder 02 — Recognition, launch impact, or adoption]',
     ],
     externalUrl: '',
-    artworkType: 'topography',
   },
   {
     number: '02',
@@ -173,25 +167,25 @@ export const PROJECTS: ProjectItem[] = [
     code: 'ARTIFACT // 02',
     title: '[PROJECT TITLE TWO]',
     year: '2025',
-    category: 'Editorial · Brand Monograph',
+    category: 'Interiors · Brand World',
     shortDescription:
-      '[Placeholder summary: A Swiss-inspired digital monograph for an architectural studio—pairing monumental serif typography with hairline grids.]',
+      '[Placeholder summary: A richly textured brand world for a considered interiors studio, bringing its material sensibility into the digital space.]',
     fullDescription: [
-      '[Case study paragraph 01: Describe the editorial hierarchy and pacing challenge addressed in this engagement.]',
-      '[Case study paragraph 02: Explain the grid system, typographic pairing, and custom motion choreography.]',
+      '[Case study paragraph 01: Describe the opportunity to translate a physical design language into a distinctive digital identity.]',
+      '[Case study paragraph 02: Explain the image direction, typographic voice, and motion that bring the studio into focus.]',
     ],
     role: '[Art Director & Front-End]',
     client: '[CLIENT / STUDIO PLACEHOLDER]',
     tools: ['Art Direction', 'React', 'Tailwind CSS', 'Motion'],
-    coverImage: '/assets/projects/project-02-cover.jpg',
+    coverImage: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85',
     galleryImages: [
       {
-        src: '/assets/projects/project-02-gallery-1.jpg',
+        src: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80',
         caption: 'FIG. 02A — Typographic spread & grid architecture',
         placeholderLabel: '[IMAGE PLACEHOLDER 02A // EDITORIAL SPREAD]',
       },
       {
-        src: '/assets/projects/project-02-gallery-2.jpg',
+        src: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
         caption: 'FIG. 02B — Interactive index study',
         placeholderLabel: '[IMAGE PLACEHOLDER 02B // INDEX PLATE]',
       },
@@ -202,7 +196,6 @@ export const PROJECTS: ProjectItem[] = [
       '[Outcome Placeholder 02 — Press, award, or client milestone]',
     ],
     externalUrl: '',
-    artworkType: 'constructivist',
   },
   {
     number: '03',
@@ -210,25 +203,25 @@ export const PROJECTS: ProjectItem[] = [
     code: 'ARTIFACT // 03',
     title: '[PROJECT TITLE THREE]',
     year: '2025',
-    category: 'Spatial UI · 3D Geometry',
+    category: 'Cities · Digital Experience',
     shortDescription:
-      '[Placeholder summary: A real-time 3D spatial inspection interface engineered for precision hardware visualization and clinical HUD telemetry.]',
+      '[Placeholder summary: A cinematic digital experience for a new landmark, balancing strong architectural photography and quiet editorial detail.]',
     fullDescription: [
-      '[Case study paragraph 01: Balancing real-time 3D fidelity with instant load times and crisp legibility.]',
-      '[Case study paragraph 02: Custom WebGL pipeline, camera choreography, and minimal spatial HUD overlays.]',
+      '[Case study paragraph 01: Establish the story behind the building and make its defining qualities clear at a glance.]',
+      '[Case study paragraph 02: Shape the experience around architectural photography, clear pacing, and a confident typographic system.]',
     ],
     role: '[Design Engineer]',
     client: '[CLIENT / STUDIO PLACEHOLDER]',
-    tools: ['Three.js', 'WebGL', 'TypeScript', 'Spatial UI'],
-    coverImage: '/assets/projects/project-03-cover.jpg',
+    tools: ['Art Direction', 'Photography', 'Editorial', 'React'],
+    coverImage: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85',
     galleryImages: [
       {
-        src: '/assets/projects/project-03-gallery-1.jpg',
+        src: 'https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1200&q=80',
         caption: 'FIG. 03A — 3D inspection state & HUD telemetry',
         placeholderLabel: '[IMAGE PLACEHOLDER 03A // SPATIAL VIEWPORT]',
       },
       {
-        src: '/assets/projects/project-03-gallery-2.jpg',
+        src: 'https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1200&q=80',
         caption: 'FIG. 03B — Wireframe X-ray architecture',
         placeholderLabel: '[IMAGE PLACEHOLDER 03B // WIREFRAME]',
       },
@@ -239,7 +232,6 @@ export const PROJECTS: ProjectItem[] = [
       '[Outcome Placeholder 02 — Cross-device responsiveness milestone]',
     ],
     externalUrl: '',
-    artworkType: 'wireframe3d',
   },
   {
     number: '04',
@@ -247,25 +239,25 @@ export const PROJECTS: ProjectItem[] = [
     code: 'ARTIFACT // 04',
     title: '[PROJECT TITLE FOUR]',
     year: '2024',
-    category: 'Creative Direction · Slit-Scan',
+    category: 'Culture · Film & Campaign',
     shortDescription:
-      '[Placeholder summary: An interactive kinetic ribbon and slit-scan exhibition archive celebrating experimental motion design.]',
+      '[Placeholder summary: An atmospheric campaign for an independent cultural project, inspired by movement, landscape, and late light.]',
     fullDescription: [
-      '[Case study paragraph 01: Translating physical exhibition energy into an intuitive digital archive.]',
-      '[Case study paragraph 02: Procedural canvas visuals, kinetic type responses, and archival index navigation.]',
+      '[Case study paragraph 01: Give an independent cultural project a visual language that feels unmistakably its own.]',
+      '[Case study paragraph 02: Build a connected campaign across image-making, expressive typography, and a responsive digital home.]',
     ],
     role: '[Creative Director]',
     client: '[CLIENT / STUDIO PLACEHOLDER]',
     tools: ['Canvas 2D', 'Creative Direction', 'CSS', 'Sound Design'],
-    coverImage: '/assets/projects/project-04-cover.jpg',
+    coverImage: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1800&q=85',
     galleryImages: [
       {
-        src: '/assets/projects/project-04-gallery-1.jpg',
+        src: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80',
         caption: 'FIG. 04A — Kinetic ribbon composition & index',
         placeholderLabel: '[IMAGE PLACEHOLDER 04A // EXHIBITION ARCHIVE]',
       },
       {
-        src: '/assets/projects/project-04-gallery-2.jpg',
+        src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
         caption: 'FIG. 04B — Slit-scan motion study',
         placeholderLabel: '[IMAGE PLACEHOLDER 04B // MOTION STUDY]',
       },
@@ -276,6 +268,5 @@ export const PROJECTS: ProjectItem[] = [
       '[Outcome Placeholder 02 — Design community or client outcome]',
     ],
     externalUrl: '',
-    artworkType: 'slitscan',
   },
 ];

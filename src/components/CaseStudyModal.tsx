@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ProjectItem } from '../data/portfolio';
-import { GenerativeArtwork } from './GenerativeArtwork';
 import { ImageWithFallback, VideoWithFallback } from './MediaWithFallback';
 
 interface CaseStudyModalProps {
@@ -22,7 +21,6 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
   onTick,
   onPlaceholderToast,
 }) => {
-  const [blueprintMode, setBlueprintMode] = useState(false);
   const [entered, setEntered] = useState(false);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
 
@@ -58,8 +56,8 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
       aria-modal="true"
       aria-labelledby="drawer-title"
       className={`fixed inset-0 z-[70] bg-[#0B0B0D]/96 backdrop-blur-md overflow-y-auto transition-all duration-300 ease-out ${
-        blueprintMode ? 'blueprint-mode' : ''
-      } ${entered || reducedMotion ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'}`}
+        entered || reducedMotion ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
+      }`}
     >
       <div className="min-h-screen max-w-[1440px] mx-auto px-5 sm:px-10 py-8 sm:py-12 flex flex-col justify-between">
         {/* Top Bar */}
@@ -69,16 +67,6 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
             <span>{project.code}</span>
           </div>
           <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => {
-                setBlueprintMode((b) => !b);
-                onTick(620);
-              }}
-              className="font-mono-tech text-[11px] tracking-[0.14em] uppercase border border-[#7A7D85]/40 px-3 py-1.5 text-[#EDEAE2] hover:border-[#FF3E24] active:translate-y-[1px] transition-all cursor-pointer"
-            >
-              VIEW: {blueprintMode ? 'BLUEPRINT X-RAY' : 'FINAL OUTPUT'}
-            </button>
             <button
               ref={closeBtnRef}
               type="button"
@@ -191,33 +179,13 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
           {/* Right Column: Cover, Video Reel & Gallery Images with Fallbacks */}
           <div className="lg:col-span-7 space-y-6">
             <div className="case-visual-frame relative border border-[#D8DCE3]/35 bg-[#16171B] aspect-[16/10] w-full overflow-hidden">
-              {blueprintMode ? (
-                <GenerativeArtwork
-                  type={project.artworkType}
-                  width={720}
-                  height={450}
-                  blueprint={true}
-                  reducedMotion={reducedMotion}
-                  active={true}
-                />
-              ) : (
-                <ImageWithFallback
-                  src={project.coverImage}
-                  alt={project.title}
-                  fallback={
-                    <GenerativeArtwork
-                      type={project.artworkType}
-                      width={720}
-                      height={450}
-                      blueprint={false}
-                      reducedMotion={reducedMotion}
-                      active={true}
-                    />
-                  }
-                />
-              )}
+              <ImageWithFallback
+                src={project.coverImage}
+                alt={project.title}
+                fallback={<div className="project-fallback project-fallback-1" />}
+              />
               <div className="absolute top-3 left-3 font-mono-tech text-[10px] tracking-[0.14em] uppercase px-2 py-1 bg-[#0B0B0D]/80 border border-[#7A7D85]/30 text-[#EDEAE2]">
-                {blueprintMode ? 'RENDER // BLUEPRINT WIRE' : 'COVER // PRIMARY PLATE'}
+                COVER // PRIMARY PLATE
               </div>
             </div>
 
