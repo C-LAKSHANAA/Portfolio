@@ -241,7 +241,8 @@ img {
   background:
     linear-gradient(90deg, rgba(12, 12, 11, 0.87) 0%, rgba(12, 12, 11, 0.6) 34%, rgba(12, 12, 11, 0.08) 72%),
     linear-gradient(0deg, rgba(13, 12, 11, 0.26), transparent 46%),
-    linear-gradient(135deg, rgba(209, 139, 84, 0.17), transparent 53%);
+    radial-gradient(ellipse at 72% 34%, rgba(211, 139, 82, 0.18), transparent 54%),
+    linear-gradient(135deg, rgba(209, 139, 84, 0.23), transparent 53%);
 }
 
 .hero-image {
@@ -249,7 +250,7 @@ img {
   height: 100%;
   object-fit: cover;
   object-position: 57% 35%;
-  filter: saturate(0.98) sepia(0.2) brightness(0.98);
+  filter: saturate(0.98) sepia(0.3) brightness(0.99);
   animation: portrait-settle 1.4s cubic-bezier(.2,.75,.2,1) both;
 }
 
@@ -413,12 +414,25 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.78) sepia(0.28) brightness(0.92);
+  filter: saturate(0.88) sepia(0.46) brightness(0.94);
+  object-position: center 30%;
   transition: filter 450ms ease, transform 700ms cubic-bezier(.2,.75,.2,1);
 }
 
+.rail-project:first-child .rail-project-image {
+  filter: saturate(0.88) sepia(0.62) brightness(0.97);
+}
+
+.rail-project:nth-child(2) .rail-project-image {
+  filter: saturate(0.94) sepia(0.38) brightness(0.9);
+}
+
+.rail-project:nth-child(3) .rail-project-image {
+  filter: saturate(0.88) sepia(0.13) brightness(0.8);
+}
+
 .rail-project:hover .rail-project-image {
-  filter: saturate(0.92) sepia(0.14) brightness(0.99);
+  filter: saturate(0.92) sepia(0.23) brightness(0.99);
   transform: scale(1.06);
 }
 
@@ -533,8 +547,12 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.82) sepia(0.2) brightness(0.93);
+  filter: saturate(0.88) sepia(0.31) brightness(0.93);
   transition: transform 800ms cubic-bezier(.2,.75,.2,1);
+}
+
+.strip-photo-one .strip-image {
+  filter: saturate(0.88) sepia(0.56) brightness(0.94);
 }
 
 .strip-photo:hover .strip-image {

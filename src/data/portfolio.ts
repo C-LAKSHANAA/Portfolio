@@ -60,7 +60,7 @@ export const PORTFOLIO_PROFILE = {
   email: 'email@yourdomain.com',
 
   // 3. Profile Image & Resume (place files in public/assets/...)
-  profileImage: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1600&q=88',
+  profileImage: 'https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=1600&q=88',
   resumeUrl: '/assets/resume/your-name-resume.pdf',
 
   // 4. Social Links (replace '#' with your real https:// URLs)
@@ -131,26 +131,26 @@ export const PROJECTS: ProjectItem[] = [
     code: 'ARTIFACT // 01',
     title: '[PROJECT TITLE ONE]',
     year: '2026',
-    category: 'Architecture · Digital Editorial',
+    category: 'Landscapes · Visual Story',
     shortDescription:
-      '[Placeholder summary: A visual story for a forward-thinking architecture practice, pairing precise imagery with an expressive digital point of view.]',
+      '[Placeholder summary: A considered landscape story about light, distance, and the feeling of finding somewhere new.]',
     fullDescription: [
-      '[Case study paragraph 01: Describe the creative challenge, the audience, and the idea that shaped this project.]',
-      '[Case study paragraph 02: Detail the art direction, image language, typography, and digital experience developed for the story.]',
+      '[Case study paragraph 01: Describe the creative idea, the locations, and the moments that shaped this landscape story.]',
+      '[Case study paragraph 02: Detail the image direction, pacing, typography, and digital experience developed for the series.]',
     ],
     role: '[Creative Director]',
     client: '[CLIENT / STUDIO PLACEHOLDER]',
     tools: ['Art Direction', 'Identity', 'Digital Design', 'Motion'],
-    coverImage: 'https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1800&q=85',
+    coverImage: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85',
     galleryImages: [
       {
-        src: 'https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1200&q=80',
-        caption: 'FIG. 01A — Primary full-bleed interface composition',
+        src: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80',
+        caption: 'FIG. 01A — The changing light across an open landscape',
         placeholderLabel: '[IMAGE PLACEHOLDER 01A // HERO PLATE]',
       },
       {
-        src: 'https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1200&q=80',
-        caption: 'FIG. 01B — Detail & typographic system study',
+        src: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=80',
+        caption: 'FIG. 01B — Shoreline study at the end of day',
         placeholderLabel: '[IMAGE PLACEHOLDER 01B // DETAIL PLATE]',
       },
     ],
@@ -167,26 +167,26 @@ export const PROJECTS: ProjectItem[] = [
     code: 'ARTIFACT // 02',
     title: '[PROJECT TITLE TWO]',
     year: '2025',
-    category: 'Interiors · Brand World',
+    category: 'Portraits · Campaign',
     shortDescription:
-      '[Placeholder summary: A richly textured brand world for a considered interiors studio, bringing its material sensibility into the digital space.]',
+      '[Placeholder summary: An intimate portrait series celebrating individuality, warm light, and the details that make a person unmistakable.]',
     fullDescription: [
-      '[Case study paragraph 01: Describe the opportunity to translate a physical design language into a distinctive digital identity.]',
-      '[Case study paragraph 02: Explain the image direction, typographic voice, and motion that bring the studio into focus.]',
+      '[Case study paragraph 01: Describe the people, the atmosphere, and the perspective behind this portrait series.]',
+      '[Case study paragraph 02: Explain the photographic language, the campaign identity, and its expressive digital home.]',
     ],
     role: '[Art Director & Front-End]',
     client: '[CLIENT / STUDIO PLACEHOLDER]',
     tools: ['Art Direction', 'React', 'Tailwind CSS', 'Motion'],
-    coverImage: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85',
+    coverImage: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1800&q=85',
     galleryImages: [
       {
-        src: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80',
-        caption: 'FIG. 02A — Typographic spread & grid architecture',
+        src: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=80',
+        caption: 'FIG. 02A — A portrait in late afternoon light',
         placeholderLabel: '[IMAGE PLACEHOLDER 02A // EDITORIAL SPREAD]',
       },
       {
-        src: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
-        caption: 'FIG. 02B — Interactive index study',
+        src: 'https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=1200&q=80',
+        caption: 'FIG. 02B — Quiet gestures and character',
         placeholderLabel: '[IMAGE PLACEHOLDER 02B // INDEX PLATE]',
       },
     ],
@@ -203,26 +203,26 @@ export const PROJECTS: ProjectItem[] = [
     code: 'ARTIFACT // 03',
     title: '[PROJECT TITLE THREE]',
     year: '2025',
-    category: 'Cities · Digital Experience',
+    category: 'Still Life · Image-Making',
     shortDescription:
-      '[Placeholder summary: A cinematic digital experience for a new landmark, balancing strong architectural photography and quiet editorial detail.]',
+      '[Placeholder summary: A tactile still-life study finding rhythm and character in the everyday objects around us.]',
     fullDescription: [
-      '[Case study paragraph 01: Establish the story behind the building and make its defining qualities clear at a glance.]',
-      '[Case study paragraph 02: Shape the experience around architectural photography, clear pacing, and a confident typographic system.]',
+      '[Case study paragraph 01: Describe the objects, natural textures, and small visual details that inspired the work.]',
+      '[Case study paragraph 02: Shape the images into a visual sequence with a distinctive palette and editorial point of view.]',
     ],
     role: '[Design Engineer]',
     client: '[CLIENT / STUDIO PLACEHOLDER]',
     tools: ['Art Direction', 'Photography', 'Editorial', 'React'],
-    coverImage: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85',
+    coverImage: 'https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1800&q=85',
     galleryImages: [
       {
-        src: 'https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1200&q=80',
-        caption: 'FIG. 03A — 3D inspection state & HUD telemetry',
+        src: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1200&q=80',
+        caption: 'FIG. 03A — Shape, shadow, and the natural world',
         placeholderLabel: '[IMAGE PLACEHOLDER 03A // SPATIAL VIEWPORT]',
       },
       {
-        src: 'https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1200&q=80',
-        caption: 'FIG. 03B — Wireframe X-ray architecture',
+        src: 'https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1200&q=80',
+        caption: 'FIG. 03B — A still-life study in dappled light',
         placeholderLabel: '[IMAGE PLACEHOLDER 03B // WIREFRAME]',
       },
     ],
