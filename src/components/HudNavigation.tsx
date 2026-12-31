@@ -33,7 +33,7 @@ export const HudNavigation: React.FC<HudNavigationProps> = ({
           className="site-brand"
         >
           <span className="brand-mark">{PORTFOLIO_PROFILE.name}</span>
-          <sup className="brand-registration">®</sup>
+          <sup className="brand-registration">PORTFOLIO</sup>
         </a>
 
         <nav aria-label="Primary Navigation" className="site-nav">
@@ -58,7 +58,7 @@ export const HudNavigation: React.FC<HudNavigationProps> = ({
           href="#contact-section"
           onClick={(e) => handleLinkClick(e, 'contact-section')}
         >
-          <span>Start a project</span><i aria-hidden="true">→</i>
+          <span>Say hello</span><i aria-hidden="true">→</i>
         </a>
       </div>
     </header>

@@ -28,9 +28,9 @@ export const SelectedWorksSection: React.FC<SelectedWorksSectionProps> = ({
       <div className="section-heading">
         <div>
           <p className="eyebrow"><span className="eyebrow-mark" /> 02 / Selected work</p>
-          <h2>Made to <em>move</em> you.</h2>
+          <h2>Studies in <em>progress.</em></h2>
         </div>
-        <span className="section-count">A selection of {countLabel} stories · 2024—26</span>
+        <span className="section-count">Coursework &amp; personal studies · 2024—26 · {countLabel} projects</span>
       </div>
 
       <div className="project-list">

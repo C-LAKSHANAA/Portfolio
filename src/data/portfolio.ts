@@ -2,6 +2,7 @@ export interface ProjectGalleryImage {
   src: string;
   caption: string;
   placeholderLabel: string;
+  fit?: 'cover' | 'contain';
 }
 
 export interface ProjectItem {
@@ -49,18 +50,19 @@ export interface SocialLinkItem {
 export const PORTFOLIO_PROFILE = {
   // 1. Identity & Hero
   name: '[YOUR NAME]',
-  title: '[CREATIVE DIRECTION & DIGITAL DESIGN]',
+  title: '[FIELD OF STUDY] STUDENT',
   intro:
-    '[An independent creative practice shaping distinctive identities and digital experiences.]',
+    'A growing collection of class projects, personal studies, and ideas in progress.',
 
   // 2. Location, Availability & Contact
   location: '[CITY, COUNTRY]',
   timezone: 'UTC+0',
-  availability: "[SELECTED COMMISSIONS '26]",
+  availability: 'OPEN TO INTERNSHIPS & COLLABORATION',
   email: 'email@yourdomain.com',
 
   // 3. Profile Image & Resume (place files in public/assets/...)
-  profileImage: 'https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=1600&q=88',
+  profileImage: '/assets/profile/student-portrait.webp',
+  studyImage: '/assets/profile/student-portrait-study.webp',
   resumeUrl: '/assets/resume/your-name-resume.pdf',
 
   // 4. Social Links (replace '#' with your real https:// URLs)
@@ -72,47 +74,42 @@ export const PORTFOLIO_PROFILE = {
 
   // 5. About Section Copy
   pullQuote:
-    '[Placeholder point of view: Make thoughtful ideas impossible to mistake, and impossible to forget.]',
+    'Stay curious, keep making, and let each project teach you something new.',
   bioParagraphs: [
-    '[Extended bio paragraph 01: Introduce your creative practice, the ideas that shape your work, and how you bring a distinct point of view to every brief.]',
-    '[Extended bio paragraph 02: Share the studios, founders, and cultural voices you collaborate with to create enduring identities and digital experiences.]',
+    'I am a student exploring visual communication through image-making, thoughtful typography, and digital experiments.',
+    'This portfolio brings together coursework and self-initiated projects. The sample details are here to make it easy to picture your own story in their place.',
   ],
 
   // 6. Skills & Capabilities
   skills: [
-    '01 · Creative Direction',
-    '02 · Visual Identity',
-    '03 · Digital Design',
-    '04 · Editorial Systems',
-    '05 · Motion Direction',
-    '06 · Campaigns',
+    '01 · Visual research',
+    '02 · Image-making',
+    '03 · Typography',
+    '04 · Editorial design',
+    '05 · Digital design',
+    '06 · Motion studies',
   ],
 
-  // 7. Professional Experience Timeline
+  // 7. Experience & Activities
   experience: [
     {
-      role: '[SENIOR CREATIVE TECHNOLOGIST]',
-      organization: '[STUDIO / COMPANY]',
-      period: '2024—PRESENT',
+      role: 'Sample · Student exhibition',
+      organization: '[SCHOOL / EVENT]',
+      period: '2025',
     },
     {
-      role: '[INTERACTIVE ART DIRECTOR]',
-      organization: '[DESIGN AGENCY]',
-      period: '2022—2024',
-    },
-    {
-      role: '[DIGITAL DESIGNER & DEVELOPER]',
-      organization: '[INDEPENDENT PRACTICE]',
-      period: '2020—2022',
+      role: 'Sample · Design club',
+      organization: '[STUDENT GROUP]',
+      period: '2024—25',
     },
   ] as ExperienceItem[],
 
   // 8. Education
   education: [
     {
-      degree: '[DEGREE / PROGRAM PLACEHOLDER]',
-      institution: '[UNIVERSITY / INSTITUTION]',
-      period: '2016—2020',
+      degree: '[PROGRAM / DEGREE]',
+      institution: '[SCHOOL / UNIVERSITY]',
+      period: '[YEAR—YEAR]',
     },
   ] as EducationItem[],
 };
@@ -128,91 +125,99 @@ export const PROJECTS: ProjectItem[] = [
   {
     number: '01',
     slug: 'project-one',
-    code: 'ARTIFACT // 01',
-    title: '[PROJECT TITLE ONE]',
+    code: 'STUDY // 01',
+    title: 'A Place to Pause',
     year: '2026',
-    category: 'Landscapes · Visual Story',
+    category: 'Photography · Personal study',
     shortDescription:
-      '[Placeholder summary: A considered landscape story about light, distance, and the feeling of finding somewhere new.]',
+      'A visual diary of quiet landscapes, changing light, and the places that invite you to slow down.',
     fullDescription: [
-      '[Case study paragraph 01: Describe the creative idea, the locations, and the moments that shaped this landscape story.]',
-      '[Case study paragraph 02: Detail the image direction, pacing, typography, and digital experience developed for the series.]',
+      'This self-initiated photography study follows small moments of stillness across open landscapes.',
+      'The images are sequenced as a simple visual journal, with room to add your process, research, and reflections.',
     ],
-    role: '[Creative Director]',
-    client: '[CLIENT / STUDIO PLACEHOLDER]',
-    tools: ['Art Direction', 'Identity', 'Digital Design', 'Motion'],
+    role: 'Photographer & editor',
+    client: 'Self-initiated study',
+    tools: ['Photography', 'Visual research', 'Editorial'],
     coverImage: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85',
     galleryImages: [
       {
         src: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80',
         caption: 'FIG. 01A — The changing light across an open landscape',
-        placeholderLabel: '[IMAGE PLACEHOLDER 01A // HERO PLATE]',
+        placeholderLabel: '[ADD A PROCESS IMAGE OR DETAIL]',
       },
       {
         src: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=80',
         caption: 'FIG. 01B — Shoreline study at the end of day',
-        placeholderLabel: '[IMAGE PLACEHOLDER 01B // DETAIL PLATE]',
+        placeholderLabel: '[ADD A SECOND STUDY IMAGE]',
       },
     ],
     videoUrl: '/assets/videos/project-01-reel.mp4',
     outcomes: [
-      '[Outcome Placeholder 01 — Key performance or engagement result]',
-      '[Outcome Placeholder 02 — Recognition, launch impact, or adoption]',
+      'Practiced building a consistent mood across a photo series.',
+      'Explored sequencing, crop, and natural light.',
     ],
     externalUrl: '',
   },
   {
     number: '02',
     slug: 'project-two',
-    code: 'ARTIFACT // 02',
-    title: '[PROJECT TITLE TWO]',
+    code: 'STUDY // 02',
+    title: 'Portraits in Progress',
     year: '2025',
-    category: 'Portraits · Campaign',
+    category: 'Character studies · Illustration',
     shortDescription:
-      '[Placeholder summary: An intimate portrait series celebrating individuality, warm light, and the details that make a person unmistakable.]',
+      'An illustrated student character explored through different poses, study moments, and warm afternoon light.',
     fullDescription: [
-      '[Case study paragraph 01: Describe the people, the atmosphere, and the perspective behind this portrait series.]',
-      '[Case study paragraph 02: Explain the photographic language, the campaign identity, and its expressive digital home.]',
+      'A character study about the everyday rhythms of student life, from finding a quiet place to read to settling in for a late study session.',
+      'The pose sheet gathers a range of expressions and settings. Replace these sample illustrations and notes with the story behind your own work.',
     ],
-    role: '[Art Director & Front-End]',
-    client: '[CLIENT / STUDIO PLACEHOLDER]',
-    tools: ['Art Direction', 'React', 'Tailwind CSS', 'Motion'],
-    coverImage: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1800&q=85',
+    role: 'Illustration & art direction',
+    client: 'Self-initiated study',
+    tools: ['Character design', 'Digital illustration', 'Image-making'],
+    coverImage: '/assets/profile/student-portrait-study.webp',
     galleryImages: [
       {
-        src: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=80',
-        caption: 'FIG. 02A — A portrait in late afternoon light',
-        placeholderLabel: '[IMAGE PLACEHOLDER 02A // EDITORIAL SPREAD]',
+        src: '/assets/profile/student-study-notebook.webp',
+        caption: 'FIG. 02A — A quiet moment with a notebook',
+        placeholderLabel: '[CHARACTER STUDY]',
+        fit: 'contain',
       },
       {
-        src: 'https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=1200&q=80',
-        caption: 'FIG. 02B — Quiet gestures and character',
-        placeholderLabel: '[IMAGE PLACEHOLDER 02B // INDEX PLATE]',
+        src: '/assets/profile/student-study-laptop.webp',
+        caption: 'FIG. 02B — Settling in for a study session',
+        placeholderLabel: '[CHARACTER STUDY]',
+        fit: 'contain',
+      },
+      {
+        src: '/assets/profile/student-study-reading.webp',
+        caption: 'FIG. 02C — Reading in the afternoon light',
+        placeholderLabel: '[CHARACTER STUDY]',
+        fit: 'contain',
       },
     ],
     videoUrl: '/assets/videos/project-02-reel.mp4',
     outcomes: [
-      '[Outcome Placeholder 01 — Editorial or brand impact metric]',
-      '[Outcome Placeholder 02 — Press, award, or client milestone]',
+      'Explored one character across a series of poses.',
+      'Practiced expression, lighting, and visual continuity.',
     ],
     externalUrl: '',
   },
   {
     number: '03',
     slug: 'project-three',
-    code: 'ARTIFACT // 03',
-    title: '[PROJECT TITLE THREE]',
+    code: 'STUDY // 03',
+    title: 'Small Things, Seen Again',
     year: '2025',
-    category: 'Still Life · Image-Making',
+    category: 'Still life · Image-making',
     shortDescription:
-      '[Placeholder summary: A tactile still-life study finding rhythm and character in the everyday objects around us.]',
+      'A still-life exercise looking for shape, texture, and new compositions in familiar everyday objects.',
     fullDescription: [
-      '[Case study paragraph 01: Describe the objects, natural textures, and small visual details that inspired the work.]',
-      '[Case study paragraph 02: Shape the images into a visual sequence with a distinctive palette and editorial point of view.]',
+      'This study began with close observation of objects and natural textures found at home.',
+      'The compositions test how light, framing, and a restrained palette can make ordinary details feel newly considered.',
     ],
-    role: '[Design Engineer]',
-    client: '[CLIENT / STUDIO PLACEHOLDER]',
-    tools: ['Art Direction', 'Photography', 'Editorial', 'React'],
+    role: 'Image-making & layout',
+    client: 'Coursework sample',
+    tools: ['Photography', 'Composition', 'Layout'],
     coverImage: 'https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1800&q=85',
     galleryImages: [
       {
@@ -228,27 +233,27 @@ export const PROJECTS: ProjectItem[] = [
     ],
     videoUrl: '/assets/videos/project-03-reel.mp4',
     outcomes: [
-      '[Outcome Placeholder 01 — Rendering performance or conversion lift]',
-      '[Outcome Placeholder 02 — Cross-device responsiveness milestone]',
+      'Practiced composing images with a consistent palette.',
+      'Recorded references and iterations during the process.',
     ],
     externalUrl: '',
   },
   {
     number: '04',
     slug: 'project-four',
-    code: 'ARTIFACT // 04',
-    title: '[PROJECT TITLE FOUR]',
+    code: 'STUDY // 04',
+    title: 'Where the Light Lands',
     year: '2024',
-    category: 'Culture · Film & Campaign',
+    category: 'Visual journal · Image-making',
     shortDescription:
-      '[Placeholder summary: An atmospheric campaign for an independent cultural project, inspired by movement, landscape, and late light.]',
+      'A short visual journal about movement, shifting skies, and the last light of the day.',
     fullDescription: [
-      '[Case study paragraph 01: Give an independent cultural project a visual language that feels unmistakably its own.]',
-      '[Case study paragraph 02: Build a connected campaign across image-making, expressive typography, and a responsive digital home.]',
+      'A collection of small observations gathered while walking near the water at the end of the day.',
+      'Use this space to describe the brief, the experiments, and what you would do differently next time.',
     ],
-    role: '[Creative Director]',
-    client: '[CLIENT / STUDIO PLACEHOLDER]',
-    tools: ['Canvas 2D', 'Creative Direction', 'CSS', 'Sound Design'],
+    role: 'Photography & reflection',
+    client: 'Personal project',
+    tools: ['Photography', 'Visual research', 'Writing'],
     coverImage: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1800&q=85',
     galleryImages: [
       {
@@ -264,8 +269,8 @@ export const PROJECTS: ProjectItem[] = [
     ],
     videoUrl: '/assets/videos/project-04-reel.mp4',
     outcomes: [
-      '[Outcome Placeholder 01 — Exhibition visitor or digital archive reach]',
-      '[Outcome Placeholder 02 — Design community or client outcome]',
+      'Collected a sequence of images around one theme.',
+      'Reflected on observation, timing, and place.',
     ],
     externalUrl: '',
   },

@@ -38,19 +38,19 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
     >
       <div className="about-portrait">
         <ImageWithFallback
-          src={PORTFOLIO_PROFILE.profileImage}
-          alt={`${PORTFOLIO_PROFILE.name} portrait placeholder`}
+          src={PORTFOLIO_PROFILE.studyImage}
+          alt="Illustrated student character study with multiple poses"
           fallback={<div className="project-fallback project-fallback-2" />}
         />
         <div className="portrait-caption">
-          <span>Studio portrait / placeholder</span>
+          <span>Character studies / sample</span>
           <span>Fig. 02</span>
         </div>
       </div>
 
       <div className="about-copy">
-        <p className="eyebrow"><span className="eyebrow-mark" /> 03 / The practice</p>
-        <h2>A point of view,<br /><em>made tangible.</em></h2>
+        <p className="eyebrow"><span className="eyebrow-mark" /> 03 / About the student</p>
+        <h2>A little about<br /><em>how I work.</em></h2>
         <blockquote className="about-quote">“{PORTFOLIO_PROFILE.pullQuote}”</blockquote>
 
         <div className="about-bio">
@@ -64,7 +64,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
         </div>
 
         <div className="experience-list">
-          <p className="experience-label">A few chapters</p>
+          <p className="experience-label">Projects &amp; activities</p>
           {PORTFOLIO_PROFILE.experience.map((item, index) => (
             <div className="experience-row" key={`${item.organization}-${index}`}>
               <span>{item.role} · {item.organization}</span>
@@ -84,7 +84,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
         </div>
 
         <button type="button" className="resume-link" onClick={handleResumeClick}>
-          Download CV / résumé ↗
+          Download résumé / CV ↗
         </button>
       </div>
     </section>

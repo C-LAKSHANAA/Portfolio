@@ -49,6 +49,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
   if (!project) return null;
 
   const hasExternalUrl = Boolean(project.externalUrl && project.externalUrl.startsWith('http'));
+  const portraitGallery = project.galleryImages.every((image) => image.fit === 'contain');
 
   return (
     <aside
@@ -101,7 +102,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
               </div>
               <div>
                 <div className="text-[#7A7D85] text-[10px] tracking-[0.14em] uppercase">
-                  CLIENT / YEAR
+                  PROJECT / YEAR
                 </div>
                 <div className="text-[#EDEAE2] mt-1">
                   {project.client} · {project.year}
@@ -112,7 +113,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
             {/* Tools & Technologies */}
             <div className="pt-4 border-t border-[#7A7D85]/20">
               <div className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#7A7D85] mb-2.5">
-                TOOLS &amp; TECHNOLOGIES
+                MATERIALS &amp; METHODS
               </div>
               <div className="flex flex-wrap gap-2">
                 {project.tools.map((tool) => (
@@ -129,7 +130,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
             {/* Full Case Study Narrative */}
             <div className="space-y-4 pt-4 border-t border-[#7A7D85]/20 text-sm text-[#EDEAE2]/75 leading-relaxed font-light">
               <div className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#7A7D85]">
-                01 // CASE STUDY OVERVIEW
+                01 // PROJECT OVERVIEW
               </div>
               {project.fullDescription.map((para, i) => (
                 <p key={i}>{para}</p>
@@ -137,7 +138,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
 
               <div className="pt-2">
                 <div className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#7A7D85] mb-1.5">
-                  02 // OUTCOMES
+                  02 // WHAT I EXPLORED
                 </div>
                 <ul className="space-y-1.5 font-mono-tech text-xs text-[#EDEAE2]/85">
                   {project.outcomes.map((r, i) => (
@@ -170,7 +171,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                   }}
                   className="font-mono-tech text-xs tracking-[0.16em] uppercase border border-[#7A7D85]/45 px-5 py-2.5 text-[#EDEAE2]/85 hover:border-[#FF3E24] transition-colors cursor-pointer"
                 >
-                  EXTERNAL LINK [PLACEHOLDER] ↗
+                  PROJECT LINK [PLACEHOLDER] ↗
                 </button>
               )}
             </div>
@@ -190,15 +191,16 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
             </div>
 
             {/* Multiple Gallery Images */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className={`grid grid-cols-1 ${portraitGallery ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-4`}>
               {project.galleryImages.map((img, idx) => (
                 <div
                   key={idx}
-                  className="relative border border-[#7A7D85]/30 bg-[#16171B]/60 aspect-[16/10] overflow-hidden"
+                  className={`relative border border-[#7A7D85]/30 bg-[#16171B]/60 ${portraitGallery ? 'aspect-[2/3]' : 'aspect-[16/10]'} overflow-hidden`}
                 >
                   <ImageWithFallback
                     src={img.src}
                     alt={img.caption}
+                    className={img.fit === 'contain' ? 'w-full h-full object-contain block' : undefined}
                     fallback={
                       <div className="w-full h-full p-4 flex flex-col justify-between">
                         <div className="flex items-center justify-between font-mono-tech text-[10px] tracking-[0.14em] uppercase text-[#7A7D85]">
@@ -250,7 +252,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
           >
             ← PREV ARTIFACT
           </button>
-          <span className="hidden sm:inline text-[#7A7D85]">[DIRECTOR&apos;S CUT CASE STUDY]</span>
+          <span className="hidden sm:inline text-[#7A7D85]">[STUDENT PROJECT]</span>
           <button
             type="button"
             onClick={onNext}

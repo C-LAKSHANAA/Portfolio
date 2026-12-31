@@ -1,6 +1,6 @@
-# Independent Creative Practice
+# Student Portfolio
 
-A photography-led personal portfolio built with React, TypeScript, Vite, and Tailwind CSS. The opening combines a cinematic portrait, a selected-story rail, and an editorial image strip. The Work, About, and Contact sections continue the same warm visual direction.
+A cinematic, warm-toned student portfolio built with React, TypeScript, Vite, and Tailwind CSS. The opening pairs an illustrated portrait with a selected-project rail and an editorial image strip. The Work, About, and Contact sections continue the same visual direction.
 
 ## Getting started
 
@@ -19,37 +19,33 @@ npm run build
 
 ## Personalize the portfolio
 
-Edit `src/data/portfolio.ts` to update the name, role, location, contact details, biography, skills, experience, education, and project case studies.
+Edit `src/data/portfolio.ts` to update the name, field of study, location, contact details, biography, skills, activities, education, and project case studies. The current profile and project copy is sample content; replace it with your own details.
 
-### Replace the hero portrait
+### Replace the portrait and study images
 
-The hero and About section share the image referenced by `PORTFOLIO_PROFILE.profileImage`.
+The hero portrait and About pose sheet have separate image paths in `PORTFOLIO_PROFILE`.
 
-1. Add your generated portrait to `public/assets/profile/`. For example, use `hero-portrait.webp`.
-2. In `src/data/portfolio.ts`, set:
+- Hero: `/assets/profile/student-portrait.webp`
+- About pose sheet: `/assets/profile/student-portrait-study.webp`
+- Character-study gallery: `/assets/profile/student-study-*.webp`
 
-   ```ts
-   profileImage: '/assets/profile/hero-portrait.webp',
-   ```
+Replace these files in `public/assets/profile/` or update their paths in `src/data/portfolio.ts`. A wide 3:2 hero image works well, with the subject toward the right and darker negative space on the left for the headline. The About image is also displayed as a full 3:2 image.
 
-3. Use an illustrated or animated-film-style image if you don't want a realistic likeness. A wide image around 3:2 works well; place the character toward the right and leave clear, darker space on the left for the headline.
-4. Prefer an optimized WebP or JPEG for quick loading. The current remote image is only a placeholder.
+### Update projects and images
 
-### Update projects and photography
-
-Project details and image URLs are in the `PROJECTS` array in `src/data/portfolio.ts`. Replace each `coverImage` and `galleryImages` URL with local paths such as:
+Project details and image paths are in the `PROJECTS` array in `src/data/portfolio.ts`. Replace each `coverImage` and `galleryImages` source with your own local files or image URLs. For local images, add files to `public/assets/projects/` and use paths such as:
 
 ```ts
 coverImage: '/assets/projects/project-01-cover.webp',
 ```
 
-Place those files in `public/assets/projects/`. Each project appears in the staggered Work gallery and can be opened as a case study. The first three projects also appear in the opening story rail, so their category, cover image, and order shape that first impression.
+Each project appears in the staggered Work gallery and can be opened as a case study. The first three projects also appear in the opening story rail, so their category, cover image, and order shape that first impression.
 
 To add a project, copy a project object and give it a unique `number` and `slug`. Update its title, category, descriptions, role, client, tools, year, gallery images, outcomes, and optional `externalUrl`.
 
 Optional project videos can be placed in `public/assets/videos/`; set the project's `videoUrl` to the matching public path.
 
-### Contact, resume, and social links
+### Contact, résumé, and social links
 
 - Update `email` and `socials` in `PORTFOLIO_PROFILE`. Replace `#` social URLs with real links.
 - Add a PDF to `public/assets/resume/` and set `resumeUrl` to its public path.
@@ -59,7 +55,7 @@ Optional project videos can be placed in `public/assets/videos/`; set the projec
 
 ```text
 public/assets/
-  profile/    Hero and About images
+  profile/    Hero portrait and character-study images
   projects/   Project covers and gallery images
   videos/     Optional project reels
   resume/     Optional PDF résumé

@@ -32,8 +32,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
         inView || reducedMotion ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
       }`}
     >
-      <p className="eyebrow"><span className="eyebrow-mark" /> 04 / The next chapter</p>
-      <h2 className="contact-heading">Have a good one<br />in <em>mind?</em></h2>
+      <p className="eyebrow"><span className="eyebrow-mark" /> 04 / Say hello</p>
+      <h2 className="contact-heading">Let&apos;s make<br />something <em>together.</em></h2>
       <div className="contact-row">
         <button
           type="button"
@@ -66,7 +66,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
         </div>
       </div>
       <div className="contact-footer">
-        <span>© 2026 {PORTFOLIO_PROFILE.name} · Independent by nature</span>
+        <span>© 2026 {PORTFOLIO_PROFILE.name} · Student portfolio</span>
         <button type="button" onClick={onBackToTop}>Back to the beginning ↑</button>
       </div>
     </footer>

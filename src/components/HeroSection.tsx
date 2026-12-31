@@ -14,7 +14,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectProject }) => 
           <img
             className="hero-image"
             src={PORTFOLIO_PROFILE.profileImage}
-            alt="Portrait placeholder in golden-hour light"
+            alt="Illustrated student portrait in warm afternoon light"
             fetchPriority="high"
           />
         </div>
@@ -25,23 +25,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectProject }) => 
             <span>{PORTFOLIO_PROFILE.title}</span><i />
           </p>
           <h1 className="hero-headline">
-            Stories<br />Beyond<br /><em>Ordinary.</em>
+            Learning<br />through<br /><em>making.</em>
           </h1>
           <a className="hero-explore" href="#selected-works">
             <span className="hero-explore-icon" aria-hidden="true">→</span>
-            <span>Explore<br />our work</span>
+            <span>Explore<br />my work</span>
           </a>
         </div>
 
         <div className="hero-photo-note">
-          <span>People</span><span>Places</span><span>Perspectives</span>
+          <span>Research</span><span>Practice</span><span>Play</span>
         </div>
       </div>
 
       <aside className="story-rail" aria-label="Selected projects">
         <div className="rail-heading">
-          <span className="rail-eyebrow">A selection / 01—03</span>
-          <h2>Visual stories<br />for <em>real life.</em></h2>
+          <span className="rail-eyebrow">Student work / 01—03</span>
+          <h2>Curiosity,<br />made <em>visible.</em></h2>
         </div>
         <div className="rail-projects">
           {PROJECTS.slice(0, 3).map((project) => (
@@ -67,21 +67,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectProject }) => 
           ))}
         </div>
         <a className="rail-contact" href="#contact-section">
-          <span>Let&apos;s create<br />something meaningful.</span>
+          <span>Let&apos;s make<br />something together.</span>
           <span className="rail-contact-arrow" aria-hidden="true">→</span>
         </a>
       </aside>
 
       <div className="editorial-strip">
         <div className="strip-copy">
-          <p className="strip-kicker">Turning moments<br />into meaning</p>
+          <p className="strip-kicker">Small ideas<br />take shape</p>
           <span className="strip-rule" />
           <p>{PORTFOLIO_PROFILE.intro}</p>
         </div>
         <div className="strip-photo strip-photo-one">
           <ImageWithFallback
-            src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=700&q=82"
-            alt="Sunlit portrait, placeholder image"
+            src="/assets/profile/student-study-notebook.webp"
+            alt="Illustrated student studying with a notebook"
             className="strip-image"
             fallback={<span className="rail-project-fallback" />}
           />
@@ -89,15 +89,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectProject }) => 
         <div className="strip-photo strip-photo-two">
           <ImageWithFallback
             src={PROJECTS[3].coverImage}
-            alt="Sunlit landscape, placeholder image"
+            alt="A landscape study in late afternoon light"
             className="strip-image"
             fallback={<span className="rail-project-fallback" />}
           />
         </div>
-        <div className="strip-stamp" aria-label="Independent creative practice, established 2020">
-          <span>Independent practice</span>
+        <div className="strip-stamp" aria-label="Student portfolio, class of 2026">
+          <span>Student portfolio</span>
           <i />
-          <span>Est. 2020</span>
+          <span>Class of 2026</span>
         </div>
       </div>
     </section>
