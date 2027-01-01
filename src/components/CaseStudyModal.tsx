@@ -45,7 +45,6 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
   if (!project) return null;
 
   const hasExternalUrl = Boolean(project.externalUrl && project.externalUrl.startsWith('http'));
-  const portraitGallery = project.galleryImages.every((image) => image.fit === 'contain');
 
   return (
     <aside
@@ -161,6 +160,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
               <ImageWithFallback
                 src={project.coverImage}
                 alt={project.coverImageAlt}
+                className={project.coverFit === 'contain' ? 'w-full h-full object-contain block' : undefined}
                 fallback={<div className="project-fallback project-fallback-1" />}
               />
               <div className="absolute top-3 left-3 font-mono-tech text-[10px] tracking-[0.14em] uppercase px-2 py-1 bg-[#15120f]/80 border border-[#c78c5e]/30 text-[#f1e9dc]">
@@ -169,37 +169,38 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
             </div>
 
             {/* Multiple Gallery Images */}
-            <div className={`grid grid-cols-1 ${portraitGallery ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-4`}>
-              {project.galleryImages.map((img, idx) => (
-                <div
-                  key={idx}
-                  className={`relative border border-[#c78c5e]/30 bg-[#1a1612]/60 ${portraitGallery ? 'aspect-[2/3]' : 'aspect-[16/10]'} overflow-hidden`}
-                >
-                  <ImageWithFallback
-                    src={img.src}
-                    alt={img.caption}
-                    className={img.fit === 'contain' ? 'w-full h-full object-contain block' : undefined}
-                    fallback={
-                      <div className="w-full h-full p-4 flex flex-col justify-between">
-                        <div className="flex items-center justify-between font-mono-tech text-[10px] tracking-[0.14em] uppercase text-[#7A7D85]">
-                          <span>STILL PLATE</span>
-                          <span className="text-[#FF3E24]">●</span>
+            {project.galleryImages.length > 0 && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {project.galleryImages.map((img, idx) => (
+                  <div
+                    key={idx}
+                    className="relative border border-[#c78c5e]/30 bg-[#1a1612]/60 aspect-[16/10] overflow-hidden"
+                  >
+                    <ImageWithFallback
+                      src={img.src}
+                      alt={img.caption}
+                      fallback={
+                        <div className="w-full h-full p-4 flex flex-col justify-between">
+                          <div className="flex items-center justify-between font-mono-tech text-[10px] tracking-[0.14em] uppercase text-[#b9a38f]">
+                            <span>STILL PLATE</span>
+                            <span className="text-[#c78c5e]">●</span>
+                          </div>
+                          <div className="font-mono-tech text-xs text-[#f1e9dc]/80 text-center px-2">
+                            {img.placeholderLabel}
+                          </div>
+                          <div className="font-mono-tech text-[10px] text-[#b9a38f]">
+                            {img.caption}
+                          </div>
                         </div>
-                        <div className="font-mono-tech text-xs text-[#EDEAE2]/80 text-center px-2">
-                          {img.placeholderLabel}
-                        </div>
-                        <div className="font-mono-tech text-[10px] text-[#7A7D85]">
-                          {img.caption}
-                        </div>
-                      </div>
-                    }
-                  />
-                  <span className="absolute inset-x-0 bottom-0 bg-[#15120f]/80 px-3 py-2 font-mono-tech text-[9px] leading-relaxed tracking-[0.08em] text-[#f1e9dc]/85">
-                    {img.caption}
-                  </span>
-                </div>
-              ))}
-            </div>
+                      }
+                    />
+                    <span className="absolute inset-x-0 bottom-0 bg-[#15120f]/80 px-3 py-2 font-mono-tech text-[9px] leading-relaxed tracking-[0.08em] text-[#f1e9dc]/85">
+                      {img.caption}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
 
             {project.videoUrl && (
               <div className="relative border border-[#c78c5e]/30 bg-[#1a1612]/60 aspect-[16/9] overflow-hidden">

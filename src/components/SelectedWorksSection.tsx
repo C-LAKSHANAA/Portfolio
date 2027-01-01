@@ -47,7 +47,7 @@ export const SelectedWorksSection: React.FC<SelectedWorksSectionProps> = ({
                 <ImageWithFallback
                   src={project.coverImage}
                   alt={project.coverImageAlt}
-                  className="project-image"
+                  className={project.coverFit === 'contain' ? 'project-image project-image-contain' : 'project-image'}
                   fallback={<div className={`project-fallback project-fallback-${index + 1}`} />}
                 />
                 <span className="project-image-index">{project.code}</span>

@@ -43,13 +43,12 @@ Use `activities` for clubs, student communities, events, hackathons, workshops, 
 
 ### Portrait and character artwork
 
-The hero portrait, About pose sheet, and individual pose crops live in `public/assets/profile/`. Replace the files or change their paths in the profile data:
+The hero uses one illustrated portrait. One separate laptop-study crop appears on the personal-project cover; the character is not repeated in About or the hero project rail. The multi-pose source sheet is not shipped with the site.
 
-- `student-portrait.webp` — hero illustration
-- `student-portrait-study.webp` — full pose sheet
-- `student-study-notebook.webp`, `student-study-laptop.webp`, `student-study-reading.webp` — individual poses
+- `student-portrait.webp` — hero portrait
+- `student-study-laptop.webp` — single project-cover image
 
-The pose sheet uses a 3:2 aspect ratio. The hero portrait works best as a wide image with the subject toward the right and darker negative space on the left.
+Replace these files or update their paths in `src/data/portfolio.ts`. The hero portrait works best as a wide image with the subject toward the right and darker negative space on the left.
 
 ## Project structure
 

@@ -41,11 +41,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectProject }) => 
 
       <aside className="story-rail" aria-label="Selected projects">
         <div className="rail-heading">
-          <span className="rail-eyebrow">A few open tabs / 01—03</span>
+          <span className="rail-eyebrow">A few open tabs / 01—04</span>
           <h2>Ideas, attempts,<br />and <em>what&apos;s next.</em></h2>
         </div>
         <div className="rail-projects">
-          {PROJECTS.slice(0, 3).map((project) => (
+          {PROJECTS.filter((project) => project.slug !== 'personal-exploration').slice(0, 3).map((project) => (
             <button
               className="rail-project"
               key={project.slug}
@@ -84,8 +84,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectProject }) => 
         </div>
         <div className="strip-photo strip-photo-one">
           <ImageWithFallback
-            src="/assets/profile/student-study-notebook.webp"
-            alt="Illustrated student studying with a notebook"
+            src={PROJECTS[2].coverImage}
+            alt={PROJECTS[2].coverImageAlt}
             className="strip-image"
             fallback={<span className="rail-project-fallback" />}
           />

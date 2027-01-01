@@ -709,6 +709,11 @@ img {
   transition: filter 650ms ease, transform 1100ms cubic-bezier(.2,.75,.2,1);
 }
 
+.project-image-contain {
+  object-fit: contain;
+  background: #211915;
+}
+
 .project-button:hover .project-image,
 .project-button:focus-visible .project-image {
   filter: saturate(0.94) sepia(0.06) brightness(0.95);
@@ -1065,45 +1070,32 @@ img {
   border-top: 1px solid var(--rule);
 }
 
-.about-image-stack {
-  min-width: 0;
+.about-section.about-text-only {
+  display: block;
 }
 
-.about-portrait {
-  position: relative;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-  background: #34261c;
+.about-text-only .about-copy {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  column-gap: clamp(35px, 8vw, 120px);
 }
 
-.about-portrait::after {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, rgba(21, 16, 12, .32), transparent 35%), linear-gradient(130deg, rgba(203, 126, 66, .08), transparent 60%);
-  content: '';
-  pointer-events: none;
+.about-text-only .about-copy > .eyebrow {
+  grid-column: 1 / -1;
 }
 
-.about-portrait img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  filter: saturate(.9) sepia(.08) brightness(.92);
+.about-text-only .about-copy h2 {
+  grid-column: 1;
+  grid-row: 2 / span 2;
 }
 
-.portrait-caption {
-  position: absolute;
-  z-index: 1;
-  right: 18px;
-  bottom: 18px;
-  left: 18px;
-  display: flex;
-  justify-content: space-between;
-  color: #f1e9dc;
-  font: 8px 'JetBrains Mono', monospace;
-  letter-spacing: .12em;
-  text-transform: uppercase;
+.about-text-only .about-quote,
+.about-text-only .about-bio {
+  grid-column: 2;
+}
+
+.about-text-only .about-facts {
+  grid-column: 1 / -1;
 }
 
 .about-copy .eyebrow {
@@ -1135,35 +1127,6 @@ img {
 
 .about-bio p {
   margin: 0;
-}
-
-.about-study-sequence {
-  display: grid;
-  margin-top: 11px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.about-study-sequence figure {
-  min-width: 0;
-  margin: 0;
-  overflow: hidden;
-  background: #241b15;
-}
-
-.about-study-sequence img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  filter: saturate(.85) sepia(.12) brightness(.92);
-}
-
-.about-study-sequence figcaption {
-  padding: 9px 8px;
-  color: var(--muted);
-  font: 7px/1.5 'JetBrains Mono', monospace;
-  letter-spacing: .06em;
-  text-transform: uppercase;
 }
 
 .experience-label {
@@ -1656,23 +1619,20 @@ img {
     padding: 65px 0 90px;
   }
 
-  .about-portrait,
-  .about-portrait img {
-    min-height: 0;
-    max-height: none;
+  .about-text-only .about-copy {
+    grid-template-columns: 1fr;
+  }
+
+  .about-text-only .about-copy h2,
+  .about-text-only .about-quote,
+  .about-text-only .about-bio,
+  .about-text-only .about-facts {
+    grid-column: 1;
+    grid-row: auto;
   }
 
   .about-copy h2 {
     font-size: clamp(54px, 13vw, 84px);
-  }
-
-  .about-study-sequence {
-    gap: 7px;
-  }
-
-  .about-study-sequence figcaption {
-    padding: 7px 5px;
-    font-size: 6px;
   }
 
   .about-facts {

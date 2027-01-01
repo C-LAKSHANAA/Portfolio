@@ -2,7 +2,6 @@ export interface ProjectGalleryImage {
   src: string;
   caption: string;
   placeholderLabel: string;
-  fit?: 'cover' | 'contain';
 }
 
 export interface ProjectItem {
@@ -23,6 +22,7 @@ export interface ProjectItem {
   galleryImages: ProjectGalleryImage[];
   videoUrl: string;
   externalUrl: string;
+  coverFit?: 'cover' | 'contain';
 }
 
 export interface StudentActivity {
@@ -51,21 +51,6 @@ export const PORTFOLIO_PROFILE = {
     "I'm studying [FIELD OF STUDY] at [COLLEGE], curious about [INTEREST] and learning by making.",
   email: 'email@yourdomain.com',
   profileImage: '/assets/profile/student-portrait.webp',
-  studyImage: '/assets/profile/student-portrait-study.webp',
-  studyPoses: [
-    {
-      src: '/assets/profile/student-study-notebook.webp',
-      caption: 'A moment to write things down',
-    },
-    {
-      src: '/assets/profile/student-study-laptop.webp',
-      caption: 'Making room to experiment',
-    },
-    {
-      src: '/assets/profile/student-study-reading.webp',
-      caption: 'A little time to read',
-    },
-  ],
   academics: {
     degree: '[DEGREE / PROGRAM]',
     college: '[COLLEGE NAME]',
@@ -218,28 +203,10 @@ export const PROJECTS: ProjectItem[] = [
     context: 'Personal project',
     tools: ['[MATERIAL / SOFTWARE / TOOL]'],
     learning: ['[What would you like to try differently next time?]'],
-    coverImage: '/assets/profile/student-portrait-study.webp',
-    coverImageAlt: 'Illustrated student character study supplied as artwork',
-    galleryImages: [
-      {
-        src: '/assets/profile/student-study-notebook.webp',
-        caption: 'Character study — notebook pose',
-        placeholderLabel: '[ADD A PROCESS IMAGE OR DETAIL]',
-        fit: 'contain',
-      },
-      {
-        src: '/assets/profile/student-study-laptop.webp',
-        caption: 'Character study — working pose',
-        placeholderLabel: '[ADD A PROCESS IMAGE OR DETAIL]',
-        fit: 'contain',
-      },
-      {
-        src: '/assets/profile/student-study-reading.webp',
-        caption: 'Character study — reading pose',
-        placeholderLabel: '[ADD A PROCESS IMAGE OR DETAIL]',
-        fit: 'contain',
-      },
-    ],
+    coverImage: '/assets/profile/student-study-laptop.webp',
+    coverImageAlt: 'One cropped illustration of a student working at a laptop',
+    coverFit: 'contain',
+    galleryImages: [],
     videoUrl: '',
     externalUrl: '',
   },
