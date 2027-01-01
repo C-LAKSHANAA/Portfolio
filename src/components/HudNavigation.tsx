@@ -1,7 +1,13 @@
 import React from 'react';
 import { PORTFOLIO_PROFILE } from '../data/portfolio';
 
-export type SectionChapter = 'hero' | 'selected-works' | 'about-section' | 'contact-section';
+export type SectionChapter =
+  | 'hero'
+  | 'selected-works'
+  | 'academic-section'
+  | 'journey-section'
+  | 'about-section'
+  | 'contact-section';
 
 interface HudNavigationProps {
   activeSection: SectionChapter;
@@ -10,6 +16,8 @@ interface HudNavigationProps {
 
 const NAV_ITEMS: { id: SectionChapter; label: string }[] = [
   { id: 'selected-works', label: 'Work' },
+  { id: 'academic-section', label: 'Academics' },
+  { id: 'journey-section', label: 'Journey' },
   { id: 'about-section', label: 'About' },
   { id: 'contact-section', label: 'Contact' },
 ];

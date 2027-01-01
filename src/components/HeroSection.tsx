@@ -24,24 +24,25 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectProject }) => 
           <p className="hero-kicker">
             <span>{PORTFOLIO_PROFILE.title}</span><i />
           </p>
-          <h1 className="hero-headline">
-            Learning<br />through<br /><em>making.</em>
-          </h1>
+          <h1 className="hero-headline">{PORTFOLIO_PROFILE.name}</h1>
+          <p className="hero-intro">{PORTFOLIO_PROFILE.intro}</p>
           <a className="hero-explore" href="#selected-works">
             <span className="hero-explore-icon" aria-hidden="true">→</span>
-            <span>Explore<br />my work</span>
+            <span>Browse<br />my projects</span>
           </a>
         </div>
 
         <div className="hero-photo-note">
-          <span>Research</span><span>Practice</span><span>Play</span>
+          {PORTFOLIO_PROFILE.academics.interests.slice(0, 3).map((interest) => (
+            <span key={interest}>{interest}</span>
+          ))}
         </div>
       </div>
 
       <aside className="story-rail" aria-label="Selected projects">
         <div className="rail-heading">
-          <span className="rail-eyebrow">Student work / 01—03</span>
-          <h2>Curiosity,<br />made <em>visible.</em></h2>
+          <span className="rail-eyebrow">A few open tabs / 01—03</span>
+          <h2>Ideas, attempts,<br />and <em>what&apos;s next.</em></h2>
         </div>
         <div className="rail-projects">
           {PROJECTS.slice(0, 3).map((project) => (
@@ -67,16 +68,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectProject }) => 
           ))}
         </div>
         <a className="rail-contact" href="#contact-section">
-          <span>Let&apos;s make<br />something together.</span>
+          <span>Always glad to meet<br />a fellow curious mind.</span>
           <span className="rail-contact-arrow" aria-hidden="true">→</span>
         </a>
       </aside>
 
       <div className="editorial-strip">
         <div className="strip-copy">
-          <p className="strip-kicker">Small ideas<br />take shape</p>
+          <p className="strip-kicker">{PORTFOLIO_PROFILE.academics.academicYear} / CURRENT YEAR</p>
           <span className="strip-rule" />
-          <p>{PORTFOLIO_PROFILE.intro}</p>
+          <p>{PORTFOLIO_PROFILE.academics.degree}</p>
+          <p className="strip-affiliation">
+            {PORTFOLIO_PROFILE.academics.college} · {PORTFOLIO_PROFILE.academics.university}
+          </p>
         </div>
         <div className="strip-photo strip-photo-one">
           <ImageWithFallback
@@ -94,10 +98,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectProject }) => 
             fallback={<span className="rail-project-fallback" />}
           />
         </div>
-        <div className="strip-stamp" aria-label="Student portfolio, class of 2026">
-          <span>Student portfolio</span>
+        <div
+          className="strip-stamp"
+          aria-label={`Current academic year ${PORTFOLIO_PROFILE.academics.academicYear}; graduating ${PORTFOLIO_PROFILE.academics.graduationYear}`}
+        >
+          <span>Graduating</span>
           <i />
-          <span>Class of 2026</span>
+          <span>{PORTFOLIO_PROFILE.academics.graduationYear}</span>
         </div>
       </div>
     </section>

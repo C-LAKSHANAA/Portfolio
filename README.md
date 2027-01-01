@@ -1,6 +1,6 @@
-# Student Portfolio
+# College Student Portfolio
 
-A cinematic, warm-toned student portfolio built with React, TypeScript, Vite, and Tailwind CSS. The opening pairs an illustrated portrait with a selected-project rail and an editorial image strip. The Work, About, and Contact sections continue the same visual direction.
+A cinematic personal journal for a college student, built with React, TypeScript, Vite, and Tailwind CSS. It keeps the warm editorial art direction while making space for studies, projects, campus life, skills in progress, and the things still being figured out.
 
 ## Getting started
 
@@ -17,39 +17,39 @@ Open the local URL printed by Vite (usually `http://localhost:5173/`). Create an
 npm run build
 ```
 
-## Personalize the portfolio
+## Make it yours
 
-Edit `src/data/portfolio.ts` to update the name, field of study, location, contact details, biography, skills, activities, education, and project case studies. The current profile and project copy is sample content; replace it with your own details.
+Personal and academic content is centralized in [`src/data/portfolio.ts`](./src/data/portfolio.ts). Replace the bracketed prompts with your own details. The project cards, activity entries, and achievement entries are intentionally blank templates; they do not describe real projects or accomplishments.
 
-### Replace the portrait and study images
+### Profile and academics
 
-The hero portrait and About pose sheet have separate image paths in `PORTFOLIO_PROFILE`.
+Update `name`, `title`, `intro`, and `academics` with your degree, college, university, department, current year, graduation year, coursework, and academic interests. Add personal interests, a short bio, skills you have practiced, tools you have used, and things you are currently learning.
 
-- Hero: `/assets/profile/student-portrait.webp`
-- About pose sheet: `/assets/profile/student-portrait-study.webp`
-- Character-study gallery: `/assets/profile/student-study-*.webp`
+### Projects
 
-Replace these files in `public/assets/profile/` or update their paths in `src/data/portfolio.ts`. A wide 3:2 hero image works well, with the subject toward the right and darker negative space on the left for the headline. The About image is also displayed as a full 3:2 image.
+Each project entry has fields for its idea or problem, your contribution, context, tools, what you learned, images, and optional links or a video demonstration. Replace the placeholder titles and prompts with work you have actually done. Remove any entry that does not apply.
 
-### Update projects and images
-
-Project details and image paths are in the `PROJECTS` array in `src/data/portfolio.ts`. Replace each `coverImage` and `galleryImages` source with your own local files or image URLs. For local images, add files to `public/assets/projects/` and use paths such as:
+Project image paths and captions are also in `src/data/portfolio.ts`. For local images, put files in `public/assets/projects/` and use paths such as:
 
 ```ts
-coverImage: '/assets/projects/project-01-cover.webp',
+coverImage: '/assets/projects/my-project-cover.webp',
 ```
 
-Each project appears in the staggered Work gallery and can be opened as a case study. The first three projects also appear in the opening story rail, so their category, cover image, and order shape that first impression.
+Optional demo or repository links can be set with `externalUrl`. Optional videos can be placed in `public/assets/videos/` and referenced by `videoUrl`.
 
-To add a project, copy a project object and give it a unique `number` and `slug`. Update its title, category, descriptions, role, client, tools, year, gallery images, outcomes, and optional `externalUrl`.
+### Campus life and milestones
 
-Optional project videos can be placed in `public/assets/videos/`; set the project's `videoUrl` to the matching public path.
+Use `activities` for clubs, student communities, events, hackathons, workshops, volunteering, leadership, or internships. Use `achievements` for awards, certifications, participation, publications, and personal or academic milestones. These entries are prompts, not claims; only keep details that are true for you.
 
-### Contact, résumé, and social links
+### Portrait and character artwork
 
-- Update `email` and `socials` in `PORTFOLIO_PROFILE`. Replace `#` social URLs with real links.
-- Add a PDF to `public/assets/resume/` and set `resumeUrl` to its public path.
-- Update the experience and education arrays with your own details, or remove entries you don't need.
+The hero portrait, About pose sheet, and individual pose crops live in `public/assets/profile/`. Replace the files or change their paths in the profile data:
+
+- `student-portrait.webp` — hero illustration
+- `student-portrait-study.webp` — full pose sheet
+- `student-study-notebook.webp`, `student-study-laptop.webp`, `student-study-reading.webp` — individual poses
+
+The pose sheet uses a 3:2 aspect ratio. The hero portrait works best as a wide image with the subject toward the right and darker negative space on the left.
 
 ## Project structure
 
@@ -57,12 +57,11 @@ Optional project videos can be placed in `public/assets/videos/`; set the projec
 public/assets/
   profile/    Hero portrait and character-study images
   projects/   Project covers and gallery images
-  videos/     Optional project reels
-  resume/     Optional PDF résumé
+  videos/     Optional project demonstrations
 src/
-  components/ Portfolio sections and case-study modal
-  data/       Personal details and project content
+  components/ Portfolio sections and project modal
+  data/       Personal, academic, and project content
   hooks/      Reduced-motion and interaction helpers
 ```
 
-The bundled image paths use Vite's `public/` convention: reference a file inside `public/assets/` as `/assets/...` in the content data.
+Vite serves files from `public/` at the site root. For example, `public/assets/projects/example.webp` is referenced as `/assets/projects/example.webp`.

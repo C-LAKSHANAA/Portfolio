@@ -7,6 +7,12 @@ import { HeroSection } from './components/HeroSection';
 import { SelectedWorksSection } from './components/SelectedWorksSection';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
+import {
+  AcademicSection,
+  AchievementsSection,
+  CampusLifeSection,
+  ExplorationSection,
+} from './components/StudentJourneySections';
 
 const CaseStudyModal = lazy(() =>
   import('./components/CaseStudyModal').then((m) => ({ default: m.CaseStudyModal }))
@@ -48,6 +54,8 @@ export function App() {
     const sectionIds: SectionChapter[] = [
       'hero',
       'selected-works',
+      'academic-section',
+      'journey-section',
       'about-section',
       'contact-section',
     ];
@@ -172,13 +180,13 @@ export function App() {
           onSelectProject={openProject}
           onHoverTick={() => playTick(440, 0.025)}
         />
-        <AboutSection
-          reducedMotion={reducedMotion}
-          onResumeMissing={() => {
-            playTick(540, 0.05);
-            showToast('ADD PDF TO public/assets/resume/ TO ENABLE DOWNLOAD');
-          }}
-        />
+        <AcademicSection reducedMotion={reducedMotion} />
+        <div id="journey-section">
+          <ExplorationSection reducedMotion={reducedMotion} />
+          <CampusLifeSection reducedMotion={reducedMotion} />
+          <AchievementsSection reducedMotion={reducedMotion} />
+        </div>
+        <AboutSection reducedMotion={reducedMotion} />
         <ContactSection
           reducedMotion={reducedMotion}
           onCopyEmail={handleCopyEmail}
@@ -197,8 +205,6 @@ export function App() {
           onClose={closeProject}
           onNext={() => stepProject(1)}
           onPrev={() => stepProject(-1)}
-          onTick={(freq) => playTick(freq, 0.04)}
-          onPlaceholderToast={showToast}
         />
       </Suspense>
 

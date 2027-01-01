@@ -27,10 +27,10 @@ export const SelectedWorksSection: React.FC<SelectedWorksSectionProps> = ({
     >
       <div className="section-heading">
         <div>
-          <p className="eyebrow"><span className="eyebrow-mark" /> 02 / Selected work</p>
-          <h2>Studies in <em>progress.</em></h2>
+          <p className="eyebrow"><span className="eyebrow-mark" /> 02 / The project shelf</p>
+          <h2>Projects &amp; <em>explorations.</em></h2>
         </div>
-        <span className="section-count">Coursework &amp; personal studies · 2024—26 · {countLabel} projects</span>
+        <span className="section-count">{countLabel} project starting points · make them yours</span>
       </div>
 
       <div className="project-list">
@@ -46,7 +46,7 @@ export const SelectedWorksSection: React.FC<SelectedWorksSectionProps> = ({
               <span className="project-image-wrap">
                 <ImageWithFallback
                   src={project.coverImage}
-                  alt={project.title}
+                  alt={project.coverImageAlt}
                   className="project-image"
                   fallback={<div className={`project-fallback project-fallback-${index + 1}`} />}
                 />

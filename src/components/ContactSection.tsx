@@ -32,8 +32,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
         inView || reducedMotion ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
       }`}
     >
-      <p className="eyebrow"><span className="eyebrow-mark" /> 04 / Say hello</p>
-      <h2 className="contact-heading">Let&apos;s make<br />something <em>together.</em></h2>
+      <p className="eyebrow"><span className="eyebrow-mark" /> 08 / Say hello</p>
+      <h2 className="contact-heading">Always open to<br /><em>good conversations.</em></h2>
+      <p className="contact-intro">
+        Have a question, a shared interest, or something you&apos;re figuring out? I&apos;d be glad to hear from you.
+      </p>
       <div className="contact-row">
         <button
           type="button"
@@ -41,32 +44,35 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           onClick={handleCopy}
           aria-label={`Copy email address ${PORTFOLIO_PROFILE.email}`}
         >
-          {PORTFOLIO_PROFILE.email}<span>{copied ? 'Copied ✓' : 'Copy email +'}</span>
+          {PORTFOLIO_PROFILE.email}<span>{copied ? 'Copied ✓' : 'Copy address +'}</span>
         </button>
-        <div className="social-links">
-          {PORTFOLIO_PROFILE.socials.map((social) => {
-            const isRealLink = social.url.startsWith('http');
-            return (
-              <a
-                key={social.label}
-                href={social.url}
-                target={isRealLink ? '_blank' : undefined}
-                rel={isRealLink ? 'noopener noreferrer' : undefined}
-                onClick={(event) => {
-                  if (!isRealLink) {
-                    event.preventDefault();
-                    onSocialPlaceholder(social.label);
-                  }
-                }}
-              >
-                {social.label} ↗
-              </a>
-            );
-          })}
+        <div className="contact-social-group">
+          <span className="contact-social-label">Find me around the internet</span>
+          <div className="social-links">
+            {PORTFOLIO_PROFILE.socials.map((social) => {
+              const isRealLink = social.url.startsWith('http');
+              return (
+                <a
+                  key={social.label}
+                  href={social.url}
+                  target={isRealLink ? '_blank' : undefined}
+                  rel={isRealLink ? 'noopener noreferrer' : undefined}
+                  onClick={(event) => {
+                    if (!isRealLink) {
+                      event.preventDefault();
+                      onSocialPlaceholder(social.label);
+                    }
+                  }}
+                >
+                  {social.label} ↗
+                </a>
+              );
+            })}
+          </div>
         </div>
       </div>
       <div className="contact-footer">
-        <span>© 2026 {PORTFOLIO_PROFILE.name} · Student portfolio</span>
+        <span>© {new Date().getFullYear()} {PORTFOLIO_PROFILE.name} · Student journal</span>
         <button type="button" onClick={onBackToTop}>Back to the beginning ↑</button>
       </div>
     </footer>

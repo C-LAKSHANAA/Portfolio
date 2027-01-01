@@ -9,7 +9,7 @@ student-portrait-study.webp
 student-study-notebook.webp
 student-study-laptop.webp
 student-study-reading.webp
-  Individual pose crops used in the character-study project gallery.
+  Individual poses used in the About section and personal-project gallery.
 
 Replace these files with your own optimized WebP images, or update their paths in
-src/data/portfolio.ts. The hero and About images use separate paths.
+src/data/portfolio.ts. The hero portrait and full pose sheet use separate paths.
