@@ -779,6 +779,16 @@ img {
   letter-spacing: 0.13em;
 }
 
+.project-image-status {
+  position: absolute;
+  z-index: 1;
+  top: 18px;
+  right: 19px;
+  color: rgba(255, 245, 232, 0.82);
+  font: 8px 'JetBrains Mono', monospace;
+  letter-spacing: 0.13em;
+}
+
 .project-open {
   position: absolute;
   z-index: 1;

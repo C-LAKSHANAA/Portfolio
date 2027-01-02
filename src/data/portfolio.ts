@@ -23,6 +23,7 @@ export interface ProjectItem {
   learning: string[];
   coverImage: string;
   coverImageAlt: string;
+  coverIsSample?: boolean;
   galleryImages: ProjectGalleryImage[];
   videoUrl: string;
   externalUrl: string;
@@ -225,18 +226,20 @@ export const PROJECTS: ProjectItem[] = [
     challenges: '[What slowed you down, and what did you try next?]',
     result: '[What did you make, show, test, or find out?]',
     learning: ['[What do you know now that you did not know before?]'],
-    coverImage: '',
-    coverImageAlt: '[ADD AN IMAGE FROM THIS PROJECT]',
+    coverImage:
+      'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85',
+    coverImageAlt: 'Sample landscape image; replace with an image from your project',
+    coverIsSample: true,
     galleryImages: [
       {
-        src: '',
-        caption: '01 / PROCESS',
-        placeholderLabel: '[ADD A SKETCH OR PROCESS PHOTO]',
+        src: 'https://images.unsplash.com/photo-1500530851072-f978cf4d019e?auto=format&fit=crop&w=1200&q=80',
+        caption: 'SAMPLE / PROCESS',
+        placeholderLabel: '[REPLACE WITH A SKETCH OR PROCESS PHOTO]',
       },
       {
-        src: '',
-        caption: '02 / OUTCOME',
-        placeholderLabel: '[ADD A PHOTO OR SCREENSHOT OF THE OUTCOME]',
+        src: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=80',
+        caption: 'SAMPLE / OUTCOME',
+        placeholderLabel: '[REPLACE WITH A PHOTO OR SCREENSHOT OF THE OUTCOME]',
       },
     ],
     videoUrl: '',
@@ -283,18 +286,20 @@ export const PROJECTS: ProjectItem[] = [
     challenges: '[Where did you get stuck, and what helped you get moving again?]',
     result: '[What worked, what did not, or what is your next question?]',
     learning: ['[What surprised you once you tried it for yourself?]'],
-    coverImage: '',
-    coverImageAlt: '[ADD A SCREENSHOT OR DIAGRAM FROM THIS EXPERIMENT]',
+    coverImage:
+      'https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1800&q=85',
+    coverImageAlt: 'Sample still life; replace with a screenshot or image from your experiment',
+    coverIsSample: true,
     galleryImages: [
       {
-        src: '',
-        caption: '01 / NOTES',
-        placeholderLabel: '[ADD A NOTE, SKETCH, OR DIAGRAM]',
+        src: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1200&q=80',
+        caption: 'SAMPLE / NOTES',
+        placeholderLabel: '[REPLACE WITH A NOTE, SKETCH, OR DIAGRAM]',
       },
       {
-        src: '',
-        caption: '02 / TEST',
-        placeholderLabel: '[ADD A SCREENSHOT OF A TEST]',
+        src: 'https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1200&q=80',
+        caption: 'SAMPLE / TEST',
+        placeholderLabel: '[REPLACE WITH A SCREENSHOT OF A TEST]',
       },
     ],
     videoUrl: '',
@@ -317,18 +322,20 @@ export const PROJECTS: ProjectItem[] = [
     challenges: '[What got difficult, and how did the team respond?]',
     result: '[What did the team make, share, or learn?]',
     learning: ['[What did working with other people teach you?]'],
-    coverImage: '',
-    coverImageAlt: '[ADD A PHOTO OF THE TEAM OR THE WORK]',
+    coverImage:
+      'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1800&q=85',
+    coverImageAlt: 'Sample image; replace with a photo of your team or project',
+    coverIsSample: true,
     galleryImages: [
       {
-        src: '',
-        caption: '01 / THE BRIEF',
-        placeholderLabel: '[ADD NOTES OR SKETCHES FROM THE BRIEF]',
+        src: 'https://images.unsplash.com/photo-1500530851072-f978cf4d019e?auto=format&fit=crop&w=1200&q=80',
+        caption: 'SAMPLE / THE BRIEF',
+        placeholderLabel: '[REPLACE WITH NOTES OR SKETCHES FROM THE BRIEF]',
       },
       {
-        src: '',
-        caption: '02 / THE TEAM',
-        placeholderLabel: '[ADD A PHOTO OF THE TEAM OR WHAT YOU MADE]',
+        src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+        caption: 'SAMPLE / THE TEAM',
+        placeholderLabel: '[REPLACE WITH A PHOTO OF THE TEAM OR WHAT YOU MADE]',
       },
     ],
     videoUrl: '',

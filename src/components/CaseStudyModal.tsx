@@ -189,9 +189,11 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 className={project.coverFit === 'contain' ? 'w-full h-full object-contain block' : undefined}
                 fallback={<div className={`project-fallback project-fallback-${Number(project.number)}`} />}
               />
-              <div className="absolute top-3 left-3 font-mono-tech text-[10px] tracking-[0.14em] uppercase px-2 py-1 bg-[#15120f]/80 border border-[#c78c5e]/30 text-[#f1e9dc]">
-                PROJECT IMAGE / ADD YOUR OWN
-              </div>
+              {project.coverIsSample && (
+                <div className="absolute top-3 left-3 font-mono-tech text-[10px] tracking-[0.14em] uppercase px-2 py-1 bg-[#15120f]/80 border border-[#c78c5e]/30 text-[#f1e9dc]">
+                  SAMPLE IMAGE / REPLACE WITH YOUR PROJECT IMAGE
+                </div>
+              )}
             </div>
 
             {/* Multiple Gallery Images */}

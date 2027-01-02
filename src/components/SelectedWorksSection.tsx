@@ -51,6 +51,9 @@ export const SelectedWorksSection: React.FC<SelectedWorksSectionProps> = ({
                   fallback={<div className={`project-fallback project-fallback-${index + 1}`} />}
                 />
                 <span className="project-image-index">{project.code}</span>
+                <span className="project-image-status">
+                  {project.coverIsSample ? 'SAMPLE IMAGE' : 'STUDENT ILLUSTRATION'}
+                </span>
                 <span className="project-open">↗</span>
               </span>
               <span className="project-caption">

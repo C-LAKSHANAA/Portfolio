@@ -31,7 +31,7 @@ The page title and share description are editable in `index.html`. Search indexi
 
 Each expandable project presentation has fields for the original idea, problem, approach, your contribution, context, tools, challenges, result, and what you learned, plus images and optional links or a video demonstration. Replace the placeholder titles and prompts with work you have actually done. Remove any entry that does not apply.
 
-Project image paths and captions are also in `src/data/portfolio.ts`. The cover and gallery prompts use the site's editorial artwork until you add project images. For local images, put files in `public/assets/projects/` and use paths such as:
+Project image paths and captions are also in `src/data/portfolio.ts`. The project covers and gallery photos are marked as samples; replace them and their captions before sharing a case study. If an image cannot load, the site uses its editorial fallback. For local images, put files in `public/assets/projects/` and use paths such as:
 
 ```ts
 coverImage: '/assets/projects/my-project-cover.webp',
