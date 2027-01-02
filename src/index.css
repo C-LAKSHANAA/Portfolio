@@ -11,6 +11,8 @@
   --dim: #70675e;
   --ember: #c77c43;
   --rule: rgba(238, 222, 200, 0.15);
+  --page-gutter: clamp(22px, 5.2vw, 82px);
+  --section-space: clamp(104px, 12vw, 160px);
 }
 
 * {
@@ -257,9 +259,9 @@ img {
 .hero-copy {
   position: absolute;
   z-index: 1;
-  top: 27%;
+  top: 25%;
   left: 5%;
-  width: 66%;
+  width: 59%;
 }
 
 .hero-copy > * {
@@ -284,13 +286,13 @@ img {
   gap: 12px;
   margin: 0 0 25px;
   color: #f2e8d9;
-  font: 8px/1.7 'JetBrains Mono', monospace;
-  letter-spacing: 0.2em;
+  font: 9px/1.7 'JetBrains Mono', monospace;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
 .hero-kicker span {
-  max-width: 180px;
+  max-width: 260px;
 }
 
 .hero-kicker i {
@@ -302,20 +304,23 @@ img {
 }
 
 .hero-headline {
+  max-width: 9ch;
   margin: 0;
   color: #f5f2ec;
-  font: 500 clamp(52px, 6.3vw, 98px)/0.86 'Plus Jakarta Sans', sans-serif;
-  letter-spacing: -0.07em;
+  font: 500 clamp(56px, 6.7vw, 100px)/0.9 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.075em;
+  word-spacing: 0.1em;
   text-shadow: 0 3px 32px rgba(11, 9, 7, 0.36);
+  overflow-wrap: anywhere;
 }
 
 .hero-intro {
-  max-width: 340px;
-  margin: 19px 0 0;
-  color: rgba(248, 239, 226, 0.82);
-  font-size: 12px;
+  max-width: 360px;
+  margin: 22px 0 0;
+  color: rgba(248, 239, 226, 0.9);
+  font-size: 13px;
   font-weight: 300;
-  line-height: 1.7;
+  line-height: 1.75;
 }
 
 .hero-headline em {
@@ -358,11 +363,13 @@ img {
   right: 5%;
   bottom: 7%;
   display: grid;
-  gap: 3px;
-  color: rgba(248, 239, 226, 0.86);
-  font: 8px/1.4 'JetBrains Mono', monospace;
-  letter-spacing: 0.16em;
+  gap: 5px;
+  color: rgba(248, 239, 226, 0.9);
+  font: 8px/1.5 'JetBrains Mono', monospace;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  text-align: right;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .7);
 }
 
 .story-rail {
@@ -441,25 +448,25 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.88) sepia(0.46) brightness(0.94);
+  filter: saturate(.58) sepia(.62) brightness(.83) contrast(1.04);
   object-position: center 30%;
   transition: filter 450ms ease, transform 700ms cubic-bezier(.2,.75,.2,1);
 }
 
 .rail-project:first-child .rail-project-image {
-  filter: saturate(0.88) sepia(0.62) brightness(0.97);
+  filter: saturate(.56) sepia(.68) brightness(.87) contrast(1.04);
 }
 
 .rail-project:nth-child(2) .rail-project-image {
-  filter: saturate(0.94) sepia(0.38) brightness(0.9);
+  filter: saturate(.55) sepia(.66) brightness(.82) contrast(1.04);
 }
 
 .rail-project:nth-child(3) .rail-project-image {
-  filter: saturate(0.88) sepia(0.13) brightness(0.8);
+  filter: saturate(.54) sepia(.52) brightness(.74) contrast(1.06);
 }
 
 .rail-project:hover .rail-project-image {
-  filter: saturate(0.92) sepia(0.23) brightness(0.99);
+  filter: saturate(.76) sepia(.4) brightness(.94) contrast(1.02);
   transform: scale(1.06);
 }
 
@@ -578,15 +585,21 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.88) sepia(0.31) brightness(0.93);
-  transition: transform 800ms cubic-bezier(.2,.75,.2,1);
+  filter: saturate(.54) sepia(.62) brightness(.84) contrast(1.04);
+  transition: filter 650ms ease, transform 800ms cubic-bezier(.2,.75,.2,1);
 }
 
 .strip-photo-one .strip-image {
-  filter: saturate(0.88) sepia(0.56) brightness(0.94);
+  object-position: center 54%;
 }
 
-.strip-photo:hover .strip-image {
+.strip-photo-two .strip-image {
+  object-position: center 40%;
+}
+
+.strip-photo:hover .strip-image,
+.strip-photo:focus-within .strip-image {
+  filter: saturate(.72) sepia(.38) brightness(.94) contrast(1.02);
   transform: scale(1.045);
 }
 
@@ -624,7 +637,18 @@ img {
 }
 
 .section-wrap {
-  padding: 148px 0 130px;
+  position: relative;
+  padding: var(--section-space) 0 calc(var(--section-space) - 24px);
+}
+
+.section-wrap::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rule) 16%, var(--rule) 84%, transparent);
+  content: '';
 }
 
 .section-heading {
@@ -632,7 +656,7 @@ img {
   justify-content: space-between;
   align-items: end;
   gap: 30px;
-  margin-bottom: 68px;
+  margin-bottom: clamp(42px, 5.4vw, 70px);
 }
 
 .section-heading h2,
@@ -651,11 +675,13 @@ img {
 }
 
 .section-count {
+  max-width: 340px;
   padding-bottom: 6px;
   color: var(--muted);
-  font: 9px 'JetBrains Mono', monospace;
-  letter-spacing: 0.12em;
+  font: 9px/1.65 'JetBrains Mono', monospace;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
+  text-align: right;
 }
 
 .project-list {
@@ -723,19 +749,42 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.77) sepia(0.14) brightness(0.83);
+  filter: saturate(.54) sepia(.52) brightness(.79) contrast(1.07);
   transition: filter 650ms ease, transform 1100ms cubic-bezier(.2,.75,.2,1);
+  animation: image-arrive 850ms cubic-bezier(.2,.75,.2,1) both;
+}
+
+.project-item-1 .project-image {
+  object-position: center 50%;
+}
+
+.project-item-2 .project-image {
+  object-position: center 42%;
+}
+
+.project-item-3 .project-image {
+  object-position: center 58%;
+}
+
+.project-item-4 .project-image {
+  object-position: center 46%;
 }
 
 .project-image-contain {
   object-fit: contain;
   background: #211915;
+  filter: saturate(.84) sepia(.16) brightness(.92);
 }
 
 .project-button:hover .project-image,
 .project-button:focus-visible .project-image {
-  filter: saturate(0.94) sepia(0.06) brightness(0.95);
+  filter: saturate(.76) sepia(.34) brightness(.91) contrast(1.03);
   transform: scale(1.045);
+}
+
+.project-button:hover .project-image-contain,
+.project-button:focus-visible .project-image-contain {
+  filter: saturate(.94) sepia(.1) brightness(.98);
 }
 
 .project-fallback {
@@ -912,7 +961,7 @@ img {
 }
 
 .academic-details dt {
-  color: var(--dim);
+  color: var(--muted);
   font: 8px 'JetBrains Mono', monospace;
   letter-spacing: .13em;
   text-transform: uppercase;
@@ -921,7 +970,7 @@ img {
 .academic-details dd {
   margin: 8px 0 0;
   color: var(--ink);
-  font: 13px/1.5 'Plus Jakarta Sans', sans-serif;
+  font: 14px/1.6 'Plus Jakarta Sans', sans-serif;
   overflow-wrap: anywhere;
 }
 
@@ -950,10 +999,10 @@ img {
   min-width: 0;
   grid-template-columns: 34px minmax(0, 1fr);
   gap: 12px;
-  padding: 14px 0;
+  padding: 15px 0;
   border-bottom: 1px solid var(--rule);
   color: rgba(241, 233, 220, .82);
-  font: 11px/1.6 'Plus Jakarta Sans', sans-serif;
+  font: 12px/1.7 'Plus Jakarta Sans', sans-serif;
   overflow-wrap: anywhere;
 }
 
@@ -1097,8 +1146,9 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(.78) sepia(.2) brightness(.84);
+  filter: saturate(.56) sepia(.56) brightness(.82) contrast(1.04);
   transition: filter 450ms ease, transform 700ms cubic-bezier(.2,.75,.2,1);
+  animation: image-arrive 850ms cubic-bezier(.2,.75,.2,1) both;
 }
 
 .campus-story:hover .campus-story-visual {
@@ -1107,7 +1157,7 @@ img {
 }
 
 .campus-story:hover .campus-story-image {
-  filter: saturate(.94) sepia(.08) brightness(.98);
+  filter: saturate(.72) sepia(.36) brightness(.93);
   transform: scale(1.045);
 }
 
@@ -1199,7 +1249,7 @@ img {
 .journey-moment-marker {
   position: absolute;
   z-index: 1;
-  top: 30px;
+  top: 36px;
   left: 16px;
   width: 11px;
   height: 11px;
@@ -1217,7 +1267,7 @@ img {
 .journey-moment-trigger {
   display: grid;
   width: 100%;
-  min-height: 76px;
+  min-height: 84px;
   align-items: center;
   grid-template-columns: 42px minmax(0, 1fr) minmax(90px, max-content) 30px;
   gap: 20px;
@@ -1277,7 +1327,7 @@ img {
   max-width: 620px;
   padding: 0 50px 24px 62px;
   color: rgba(241, 233, 220, .72);
-  font: 12px/1.8 'Plus Jakarta Sans', sans-serif;
+  font: 13px/1.8 'Plus Jakarta Sans', sans-serif;
   animation: journey-note-arrive 350ms ease both;
 }
 
@@ -1541,22 +1591,35 @@ img {
 
   .site-header-inner {
     width: 100%;
-    min-height: 32px;
+    min-height: 44px;
     gap: 8px;
   }
 
+  .site-brand {
+    flex: 0 0 auto;
+  }
+
   .brand-mark {
-    font-size: 8px;
+    font-size: 9px;
     letter-spacing: 0.15em;
   }
 
   .brand-registration {
-    font-size: 6px;
+    display: none;
   }
 
   .site-nav {
-    gap: clamp(8px, 2.5vw, 16px);
-    font-size: 7px;
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: clamp(8px, 2vw, 14px);
+    font-size: 8px;
+    white-space: nowrap;
+  }
+
+  .nav-link {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
   }
 
   .portfolio-frame,
@@ -1617,13 +1680,13 @@ img {
   }
 
   .hero-headline {
-    font-size: clamp(48px, 13vw, 70px);
+    font-size: clamp(47px, 12.5vw, 68px);
   }
 
   .hero-intro {
     max-width: 310px;
-    margin-top: 15px;
-    font-size: 11px;
+    margin-top: 17px;
+    font-size: 12px;
   }
 
   .hero-explore {
@@ -1705,7 +1768,7 @@ img {
   }
 
   .strip-photo {
-    height: clamp(145px, 42vw, 210px);
+    height: clamp(155px, 44vw, 220px);
   }
 
   .strip-photo-one {
@@ -1725,12 +1788,12 @@ img {
   }
 
   .section-wrap {
-    padding: 104px 0 90px;
+    padding: 96px 0 84px;
   }
 
   .section-heading {
     display: block;
-    margin-bottom: 40px;
+    margin-bottom: 36px;
   }
 
   .academic-overview {
@@ -1824,6 +1887,7 @@ img {
 
   .journey-moment-marker {
     left: 8px;
+    top: 34px;
   }
 
   .journey-moment-trigger {
@@ -1950,14 +2014,14 @@ img {
 
 @media (max-width: 440px) {
   .site-nav {
-    gap: 8px;
-    font-size: 6px;
+    gap: 7px;
+    font-size: 8px;
   }
 
   .brand-mark {
-    max-width: 84px;
+    max-width: 76px;
     overflow: hidden;
-    font-size: 7px;
+    font-size: 8px;
     text-overflow: ellipsis;
   }
 
@@ -1966,7 +2030,14 @@ img {
   }
 
   .hero-headline {
-    font-size: 13vw;
+    font-size: 12.5vw;
+  }
+
+  .project-image-status {
+    top: auto;
+    right: 13px;
+    bottom: 20px;
+    font-size: 7px;
   }
 
   .about-bio {

@@ -60,8 +60,8 @@ export interface SocialLinkItem {
 }
 
 export const PORTFOLIO_PROFILE = {
-  fullName: '[FULL NAME]',
-  preferredName: '[PREFERRED NAME]',
+  fullName: '[Full name]',
+  preferredName: '[Your name]',
   title: 'COLLEGE STUDENT · [DEGREE + BRANCH]',
   intro:
     "I'm a [CURRENT YEAR] student studying [DEGREE] in [BRANCH] at [COLLEGE] in [LOCATION]. Lately, I've been curious about [INTEREST] and learning by making.",
