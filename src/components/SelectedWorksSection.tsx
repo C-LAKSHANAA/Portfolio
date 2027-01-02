@@ -27,10 +27,10 @@ export const SelectedWorksSection: React.FC<SelectedWorksSectionProps> = ({
     >
       <div className="section-heading">
         <div>
-          <p className="eyebrow"><span className="eyebrow-mark" /> 02 / The project shelf</p>
+          <p className="eyebrow"><span className="eyebrow-mark" /> 02 / Project notes</p>
           <h2>Projects &amp; <em>explorations.</em></h2>
         </div>
-        <span className="section-count">{countLabel} project starting points · make them yours</span>
+        <span className="section-count">{countLabel} project notes · open one to read more</span>
       </div>
 
       <div className="project-list">
@@ -39,7 +39,7 @@ export const SelectedWorksSection: React.FC<SelectedWorksSectionProps> = ({
             <button
               type="button"
               className="project-button"
-              aria-label={`Open case study for ${project.title}`}
+              aria-label={`Open project note for ${project.title}`}
               onClick={() => onSelectProject(project)}
               onMouseEnter={onHoverTick}
             >

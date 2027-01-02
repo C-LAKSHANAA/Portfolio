@@ -7,6 +7,8 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectProject }) => {
+  const railProjects = PROJECTS.filter((project) => project.slug !== 'personal-exploration').slice(0, 3);
+
   return (
     <section id="hero" className="portfolio-frame">
       <div className="hero-left">
@@ -24,11 +26,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectProject }) => 
           <p className="hero-kicker">
             <span>{PORTFOLIO_PROFILE.title}</span><i />
           </p>
-          <h1 className="hero-headline">{PORTFOLIO_PROFILE.name}</h1>
+          <h1 className="hero-headline">{PORTFOLIO_PROFILE.preferredName}</h1>
           <p className="hero-intro">{PORTFOLIO_PROFILE.intro}</p>
           <a className="hero-explore" href="#selected-works">
             <span className="hero-explore-icon" aria-hidden="true">→</span>
-            <span>Browse<br />my projects</span>
+            <span>Explore<br />project notes</span>
           </a>
         </div>
 
@@ -41,11 +43,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectProject }) => 
 
       <aside className="story-rail" aria-label="Selected projects">
         <div className="rail-heading">
-          <span className="rail-eyebrow">A few open tabs / 01—04</span>
-          <h2>Ideas, attempts,<br />and <em>what&apos;s next.</em></h2>
+          <span className="rail-eyebrow">Project notes / 01—{String(railProjects.length).padStart(2, '0')}</span>
+          <h2>Class projects,<br />side projects,<br />and <em>open questions.</em></h2>
         </div>
         <div className="rail-projects">
-          {PROJECTS.filter((project) => project.slug !== 'personal-exploration').slice(0, 3).map((project) => (
+          {railProjects.map((project, index) => (
             <button
               className="rail-project"
               key={project.slug}
@@ -57,7 +59,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectProject }) => 
                 src={project.coverImage}
                 alt=""
                 className="rail-project-image"
-                fallback={<span className="rail-project-fallback" />}
+                fallback={<span className={`rail-project-fallback project-fallback project-fallback-${index + 1}`} />}
               />
               <span className="rail-project-number">{project.number}</span>
               <span className="rail-project-caption">
@@ -68,18 +70,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectProject }) => 
           ))}
         </div>
         <a className="rail-contact" href="#contact-section">
-          <span>Always glad to meet<br />a fellow curious mind.</span>
+          <span>A question in common?<br />Let&apos;s compare notes.</span>
           <span className="rail-contact-arrow" aria-hidden="true">→</span>
         </a>
       </aside>
 
       <div className="editorial-strip">
         <div className="strip-copy">
-          <p className="strip-kicker">{PORTFOLIO_PROFILE.academics.academicYear} / CURRENT YEAR</p>
+          <p className="strip-kicker">CURRENTLY / {PORTFOLIO_PROFILE.academics.academicYear}</p>
           <span className="strip-rule" />
           <p>{PORTFOLIO_PROFILE.academics.degree}</p>
           <p className="strip-affiliation">
-            {PORTFOLIO_PROFILE.academics.college} · {PORTFOLIO_PROFILE.academics.university}
+            {PORTFOLIO_PROFILE.academics.college} · {PORTFOLIO_PROFILE.academics.university} · {PORTFOLIO_PROFILE.location}
           </p>
         </div>
         <div className="strip-photo strip-photo-one">
@@ -87,22 +89,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectProject }) => 
             src={PROJECTS[2].coverImage}
             alt={PROJECTS[2].coverImageAlt}
             className="strip-image"
-            fallback={<span className="rail-project-fallback" />}
+            fallback={<span className="project-fallback project-fallback-3" />}
           />
         </div>
         <div className="strip-photo strip-photo-two">
           <ImageWithFallback
             src={PROJECTS[3].coverImage}
-            alt="A landscape study in late afternoon light"
+            alt={PROJECTS[3].coverImageAlt}
             className="strip-image"
-            fallback={<span className="rail-project-fallback" />}
+            fallback={<span className="project-fallback project-fallback-4" />}
           />
         </div>
         <div
           className="strip-stamp"
-          aria-label={`Current academic year ${PORTFOLIO_PROFILE.academics.academicYear}; graduating ${PORTFOLIO_PROFILE.academics.graduationYear}`}
+          aria-label={`Current year of study ${PORTFOLIO_PROFILE.academics.academicYear}; expected graduation ${PORTFOLIO_PROFILE.academics.graduationYear}`}
         >
-          <span>Graduating</span>
+          <span>Expected<br />graduation</span>
           <i />
           <span>{PORTFOLIO_PROFILE.academics.graduationYear}</span>
         </div>

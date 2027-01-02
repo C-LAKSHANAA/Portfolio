@@ -32,10 +32,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
         inView || reducedMotion ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
       }`}
     >
-      <p className="eyebrow"><span className="eyebrow-mark" /> 08 / Say hello</p>
-      <h2 className="contact-heading">Always open to<br /><em>good conversations.</em></h2>
+      <p className="eyebrow"><span className="eyebrow-mark" /> 08 / Get in touch</p>
+      <h2 className="contact-heading">Write to me<br /><em>about what you&apos;re curious about.</em></h2>
       <p className="contact-intro">
-        Have a question, a shared interest, or something you&apos;re figuring out? I&apos;d be glad to hear from you.
+        If you&apos;re working on something similar, or just want to talk about class, ideas, or campus life, send me a note.
       </p>
       <div className="contact-row">
         <button
@@ -44,10 +44,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           onClick={handleCopy}
           aria-label={`Copy email address ${PORTFOLIO_PROFILE.email}`}
         >
-          {PORTFOLIO_PROFILE.email}<span>{copied ? 'Copied ✓' : 'Copy address +'}</span>
+          {PORTFOLIO_PROFILE.email}<span>{copied ? 'Copied ✓' : 'Copy email +'}</span>
         </button>
         <div className="contact-social-group">
-          <span className="contact-social-label">Find me around the internet</span>
+          <span className="contact-social-label">My profiles</span>
           <div className="social-links">
             {PORTFOLIO_PROFILE.socials.map((social) => {
               const isRealLink = social.url.startsWith('http');
@@ -72,8 +72,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
         </div>
       </div>
       <div className="contact-footer">
-        <span>© {new Date().getFullYear()} {PORTFOLIO_PROFILE.name} · Student journal</span>
-        <button type="button" onClick={onBackToTop}>Back to the beginning ↑</button>
+        <span>© {new Date().getFullYear()} {PORTFOLIO_PROFILE.fullName} · Student portfolio</span>
+        <button type="button" onClick={onBackToTop}>Back to top ↑</button>
       </div>
     </footer>
   );

@@ -18,8 +18,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ reducedMotion }) => 
       }`}
     >
       <div className="about-copy">
-        <p className="eyebrow"><span className="eyebrow-mark" /> 07 / A little about me</p>
-        <h2>Still learning,<br /><em>still becoming.</em></h2>
+        <p className="eyebrow"><span className="eyebrow-mark" /> 07 / Outside class</p>
+        <h2>When I&apos;m not<br /><em>in class.</em></h2>
         <blockquote className="about-quote">“{PORTFOLIO_PROFILE.bioQuote}”</blockquote>
 
         <div className="about-bio">
@@ -34,7 +34,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ reducedMotion }) => 
             <ul>{PORTFOLIO_PROFILE.personalInterests.map((interest) => <li key={interest}>{interest}</li>)}</ul>
           </div>
           <div>
-            <p className="experience-label">Next, I&apos;m curious about</p>
+            <p className="experience-label">Things I want to try</p>
             <ul>{PORTFOLIO_PROFILE.nextCuriosities.map((interest) => <li key={interest}>{interest}</li>)}</ul>
           </div>
         </div>

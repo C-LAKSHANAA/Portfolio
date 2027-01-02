@@ -9,9 +9,9 @@ import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import {
   AcademicSection,
-  AchievementsSection,
   CampusLifeSection,
   ExplorationSection,
+  JourneyTimelineSection,
 } from './components/StudentJourneySections';
 
 const CaseStudyModal = lazy(() =>
@@ -143,18 +143,21 @@ export function App() {
   );
 
   const handleCopyEmail = useCallback(async () => {
-    const cleanEmail = PORTFOLIO_PROFILE.email.replace(/^\[|\]$/g, '');
+    if (PORTFOLIO_PROFILE.email.startsWith('[')) {
+      showToast('Add your email address in src/data/portfolio.ts first.');
+      return false;
+    }
     if (!navigator.clipboard) {
-      showToast('CLIPBOARD UNAVAILABLE — PLEASE COPY THE EMAIL MANUALLY');
+      showToast('Clipboard unavailable. Select the email to copy it.');
       return false;
     }
     try {
-      await navigator.clipboard.writeText(cleanEmail);
+      await navigator.clipboard.writeText(PORTFOLIO_PROFILE.email);
       playTick(660, 0.05);
-      showToast('EMAIL COPIED TO CLIPBOARD ✓');
+      showToast('Email address copied.');
       return true;
     } catch {
-      showToast('COULD NOT COPY EMAIL — PLEASE COPY IT MANUALLY');
+      showToast('Email could not be copied. Select the address to copy it.');
       return false;
     }
   }, [playTick, showToast]);
@@ -184,7 +187,7 @@ export function App() {
         <div id="journey-section">
           <ExplorationSection reducedMotion={reducedMotion} />
           <CampusLifeSection reducedMotion={reducedMotion} />
-          <AchievementsSection reducedMotion={reducedMotion} />
+          <JourneyTimelineSection reducedMotion={reducedMotion} />
         </div>
         <AboutSection reducedMotion={reducedMotion} />
         <ContactSection
@@ -192,7 +195,7 @@ export function App() {
           onCopyEmail={handleCopyEmail}
           onSocialPlaceholder={(platform) => {
             playTick(500, 0.04);
-            showToast(`SET ${platform.toUpperCase()} URL IN src/data/portfolio.ts`);
+            showToast(`Add your ${platform} profile URL in src/data/portfolio.ts.`);
           }}
           onBackToTop={() => handleNavigate('hero')}
         />
@@ -211,7 +214,7 @@ export function App() {
       <div
         role="status"
         aria-live="polite"
-        className={`fixed bottom-20 right-4 sm:right-9 z-[80] bg-[#261d16] border border-[#bd926f]/45 px-4 py-2.5 font-mono-tech text-xs tracking-[0.12em] uppercase text-[#f1e9dc] transition-all duration-300 ${
+        className={`fixed bottom-20 right-4 sm:right-9 z-[80] bg-[#261d16] border border-[#bd926f]/45 px-4 py-2.5 font-mono-tech text-xs tracking-[0.08em] text-[#f1e9dc] transition-all duration-300 ${
           toastMessage ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3 pointer-events-none'
         }`}
       >

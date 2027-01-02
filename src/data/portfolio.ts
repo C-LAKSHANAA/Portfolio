@@ -13,9 +13,13 @@ export interface ProjectItem {
   category: string;
   shortDescription: string;
   idea: string;
+  problem: string;
+  approach: string;
   contribution: string;
   context: string;
   tools: string[];
+  challenges: string;
+  result: string;
   learning: string[];
   coverImage: string;
   coverImageAlt: string;
@@ -30,6 +34,8 @@ export interface StudentActivity {
   title: string;
   period: string;
   detail: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 export interface StudentMilestone {
@@ -37,6 +43,14 @@ export interface StudentMilestone {
   title: string;
   organization: string;
   year: string;
+  detail: string;
+}
+
+export interface StudentJourneyMoment {
+  category: string;
+  title: string;
+  period: string;
+  detail: string;
 }
 
 export interface SocialLinkItem {
@@ -45,116 +59,151 @@ export interface SocialLinkItem {
 }
 
 export const PORTFOLIO_PROFILE = {
-  name: 'Your Name',
-  title: 'COLLEGE STUDENT · [FIELD OF STUDY]',
+  fullName: '[FULL NAME]',
+  preferredName: '[PREFERRED NAME]',
+  title: 'COLLEGE STUDENT · [DEGREE + BRANCH]',
   intro:
-    "I'm studying [FIELD OF STUDY] at [COLLEGE], curious about [INTEREST] and learning by making.",
-  email: 'email@yourdomain.com',
+    "I'm a [CURRENT YEAR] student studying [DEGREE] in [BRANCH] at [COLLEGE] in [LOCATION]. Lately, I've been curious about [INTEREST] and learning by making.",
+  location: '[CITY, COUNTRY]',
+  email: '[YOUR EMAIL ADDRESS]',
+  explorationUpdated: '[MONTH YEAR]',
   profileImage: '/assets/profile/student-portrait.webp',
   academics: {
-    degree: '[DEGREE / PROGRAM]',
+    degree: '[DEGREE]',
     college: '[COLLEGE NAME]',
     university: '[UNIVERSITY NAME]',
-    department: '[DEPARTMENT]',
-    academicYear: '[YEAR OF STUDY]',
-    graduationYear: '[GRADUATION YEAR]',
+    department: '[BRANCH / DEPARTMENT]',
+    academicYear: '[CURRENT YEAR OF STUDY]',
+    graduationYear: '[EXPECTED GRADUATION YEAR]',
     coursework: [
-      '[RELEVANT COURSE 01]',
-      '[RELEVANT COURSE 02]',
-      '[RELEVANT COURSE 03]',
-      '[RELEVANT COURSE 04]',
+      '[A CLASS YOU KEEP THINKING ABOUT]',
+      '[A COURSE THAT CHANGED YOUR PERSPECTIVE]',
+      '[A SUBJECT YOU WANT TO GO DEEPER ON]',
+      '[SOMETHING YOU WANT TO LEARN NEXT]',
     ],
     interests: [
-      '[ACADEMIC INTEREST 01]',
-      '[ACADEMIC INTEREST 02]',
-      '[QUESTION YOU KEEP COMING BACK TO]',
+      '[AN IDEA THAT KEEPS PULLING YOU IN]',
+      '[A QUESTION YOU ARE FOLLOWING]',
+      '[A CONNECTION YOU WANT TO UNDERSTAND]',
     ],
   },
   personalInterests: [
-    '[INTEREST OUTSIDE CLASS 01]',
-    '[INTEREST OUTSIDE CLASS 02]',
-    '[A SMALL THING YOU LOVE]',
+    '[SOMETHING YOU ENJOY OUTSIDE CLASS]',
+    '[A HOBBY OR COMMUNITY THAT MATTERS TO YOU]',
+    '[A SMALL THING THAT ALWAYS MAKES YOUR DAY]',
   ],
   nextCuriosities: [
-    '[SOMETHING YOU WANT TO TRY]',
-    '[A QUESTION YOU WANT TO FOLLOW]',
+    '[SOMETHING YOU WOULD LIKE TO TRY NEXT]',
+    '[A QUESTION YOU ARE STILL TURNING OVER]',
   ],
   practicedSkills: [
-    '[PROGRAMMING LANGUAGE OR TECHNICAL SKILL]',
-    '[ANOTHER SKILL YOU HAVE PRACTICED]',
-    '[A TOOL YOU CAN DESCRIBE USING]',
+    '[A SKILL YOU HAVE USED IN CLASS OR A PROJECT]',
+    '[A SKILL YOU ARE GETTING MORE COMFORTABLE WITH]',
+    '[A THING YOU CAN NOW DO THAT ONCE FELT NEW]',
   ],
   tools: [
-    '[SOFTWARE / TOOL 01]',
-    '[SOFTWARE / TOOL 02]',
-    '[SOFTWARE / TOOL 03]',
+    '[A TOOL YOU HAVE ACTUALLY USED]',
+    '[ANOTHER TOOL FROM CLASS OR A PROJECT]',
+    '[A TOOL YOU ARE LEARNING NOW]',
   ],
   currentlyLearning: [
-    '[TECHNOLOGY OR IDEA YOU ARE LEARNING]',
-    '[A SUBJECT YOU WANT TO EXPLORE]',
-    '[A SKILL YOU ARE WORKING ON]',
+    '[A TECHNOLOGY YOU ARE LEARNING]',
+    '[A SUBJECT YOU WANT TO UNDERSTAND BETTER]',
+    '[A SKILL YOU ARE PRACTISING THIS TERM]',
+  ],
+  experiments: [
+    '[A SMALL THING YOU ARE TRYING OUT ON YOUR OWN]',
+    '[A HALF-FINISHED IDEA ON YOUR DESK]',
+  ],
+  nextBuilds: [
+    '[A PROJECT YOU WOULD LIKE TO TRY]',
+    '[A QUESTION YOU WOULD LIKE TO MAKE SOMETHING FROM]',
   ],
   activities: [
     {
       category: '[CLUB / STUDENT COMMUNITY]',
       title: '[YOUR ROLE OR CONTRIBUTION]',
       period: '[TERM / YEAR]',
-      detail: '[What did you take part in, help with, or learn?]',
+      detail: '[What did you do there, and what do you remember most?]',
     },
     {
       category: '[HACKATHON / COMPETITION]',
       title: '[YOUR ROLE OR CONTRIBUTION]',
       period: '[TERM / YEAR]',
-      detail: '[What did you try, build, or discover?]',
+      detail: '[What did you try, build, or learn alongside other people?]',
     },
     {
       category: '[WORKSHOP / COLLEGE EVENT]',
       title: '[YOUR ROLE OR CONTRIBUTION]',
       period: '[TERM / YEAR]',
-      detail: '[What stayed with you afterward?]',
+      detail: '[What idea or moment did you carry home afterward?]',
     },
     {
       category: '[VOLUNTEERING / LEADERSHIP / INTERNSHIP]',
       title: '[YOUR ROLE OR CONTRIBUTION]',
       period: '[TERM / YEAR]',
-      detail: '[Add a small detail that makes this experience yours.]',
+      detail: '[What was your part, and what did the experience teach you?]',
     },
   ] as StudentActivity[],
+  journey: [
+    {
+      category: 'The beginning',
+      title: '[STARTING COLLEGE / FIRST TERM]',
+      period: '[YEAR / TERM]',
+      detail: '[Where did you begin, and what do you remember about that first term?]',
+    },
+    {
+      category: 'A moment in class',
+      title: '[ACADEMIC MILESTONE]',
+      period: '[YEAR / TERM]',
+      detail: '[What did you work through, notice, or understand in a new way?]',
+    },
+    {
+      category: 'First big idea',
+      title: '[FIRST MAJOR PROJECT]',
+      period: '[YEAR]',
+      detail: '[What did you set out to make, and what did the first version look like?]',
+    },
+  ] as StudentJourneyMoment[],
   achievements: [
     {
-      category: '[AWARD / ACADEMIC RECOGNITION]',
-      title: '[MILESTONE OR RECOGNITION]',
+      category: '[AWARD / ACADEMIC MILESTONE]',
+      title: '[WHAT YOU WORKED TOWARD]',
       organization: '[ORGANIZATION / DEPARTMENT]',
       year: '[YEAR]',
+      detail: '[What did this ask of you, and what did you take away from it?]',
     },
     {
       category: '[CERTIFICATION / COURSE]',
-      title: '[CERTIFICATE OR COURSE NAME]',
+      title: '[COURSE OR CERTIFICATE NAME]',
       organization: '[ISSUING ORGANIZATION]',
       year: '[YEAR]',
+      detail: '[What did you learn or want to explore further?]',
     },
     {
       category: '[COMPETITION / PUBLICATION]',
       title: '[PARTICIPATION OR CONTRIBUTION]',
       organization: '[EVENT / PUBLICATION]',
       year: '[YEAR]',
+      detail: '[What was your part, and what do you remember about the day?]',
     },
     {
-      category: '[PERSONAL OR ACADEMIC MILESTONE]',
-      title: '[A MOMENT YOU ARE PROUD OF]',
+      category: '[PERSONAL / ACADEMIC MILESTONE]',
+      title: '[A MOMENT THAT MATTERED TO YOU]',
       organization: '[OPTIONAL CONTEXT]',
       year: '[YEAR]',
+      detail: '[Why have you kept this moment with you?]',
     },
   ] as StudentMilestone[],
-  bioQuote: '[A thought, question, or phrase that feels like you.]',
+  bioQuote: '[A line in your own words: a question, a thought, or something you often say.]',
   bioParagraphs: [
-    '[What kinds of questions, materials, or ideas pull you into a project?]',
-    '[Share a moment from your college journey, what motivates you, or what you hope to explore next.]',
+    '[What do you find yourself noticing, collecting, or asking about?]',
+    '[Tell one small story from college, or share what you hope to try next.]',
   ],
   socials: [
-    { label: 'GitHub', url: '#' },
-    { label: 'LinkedIn', url: '#' },
-    { label: 'Instagram', url: '#' },
+    { label: 'GitHub', url: '[ADD PROFILE URL]' },
+    { label: 'LinkedIn', url: '[ADD PROFILE URL]' },
+    { label: 'Instagram', url: '[ADD PROFILE URL]' },
   ] as SocialLinkItem[],
 };
 
@@ -162,29 +211,32 @@ export const PROJECTS: ProjectItem[] = [
   {
     number: '01',
     slug: 'academic-project',
-    code: 'IMAGE SLOT // 01',
-    title: '[ACADEMIC PROJECT TITLE]',
+    code: 'PROJECT NOTE / 01',
+    title: '[A PROJECT FROM CLASS]',
     year: '[YEAR]',
     category: 'Academic project',
-    shortDescription: '[In one sentence, describe the idea or problem you explored.]',
-    idea: '[What question, brief, or problem started this project?]',
-    contribution: '[What did you personally research, design, build, or present?]',
+    shortDescription: '[A class project that began with a question about ...]',
+    idea: '[What made you choose this project?]',
+    problem: '[What part of the topic needed a closer look?]',
+    approach: '[What did you try first, and how did the work change as you went?]',
+    contribution: '[Which parts did you take on yourself?]',
     context: '[COURSE / DEPARTMENT / CLASS]',
     tools: ['[LANGUAGE / SOFTWARE / TOOL]'],
-    learning: ['[A skill, idea, or lesson you took away from this project.]'],
-    coverImage:
-      'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85',
-    coverImageAlt: 'Sample landscape image; replace with your academic project',
+    challenges: '[What slowed you down, and what did you try next?]',
+    result: '[What did you make, show, test, or find out?]',
+    learning: ['[What do you know now that you did not know before?]'],
+    coverImage: '',
+    coverImageAlt: '[ADD AN IMAGE FROM THIS PROJECT]',
     galleryImages: [
       {
-        src: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80',
-        caption: 'Sample image — replace with a process or research image',
-        placeholderLabel: '[ADD A PROCESS OR RESEARCH IMAGE]',
+        src: '',
+        caption: '01 / PROCESS',
+        placeholderLabel: '[ADD A SKETCH OR PROCESS PHOTO]',
       },
       {
-        src: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=80',
-        caption: 'Sample image — replace with an outcome or detail',
-        placeholderLabel: '[ADD AN OUTCOME OR DETAIL IMAGE]',
+        src: '',
+        caption: '02 / OUTCOME',
+        placeholderLabel: '[ADD A PHOTO OR SCREENSHOT OF THE OUTCOME]',
       },
     ],
     videoUrl: '',
@@ -193,16 +245,20 @@ export const PROJECTS: ProjectItem[] = [
   {
     number: '02',
     slug: 'personal-exploration',
-    code: 'ARTWORK SLOT // 02',
-    title: '[PERSONAL PROJECT TITLE]',
+    code: 'PROJECT NOTE / 02',
+    title: '[A PERSONAL PROJECT]',
     year: '[YEAR]',
     category: 'Personal exploration',
-    shortDescription: '[Introduce a personal idea, experiment, or piece of artwork.]',
-    idea: '[What made you curious enough to start this on your own?]',
-    contribution: '[Describe the parts you made, explored, or decided for yourself.]',
+    shortDescription: '[Something you started because you wanted to find out ...]',
+    idea: '[Where did the first idea come from?]',
+    problem: '[What small need, question, or itch did you want to explore?]',
+    approach: '[How did you play with the idea before settling on a direction?]',
+    contribution: '[What did you make or decide yourself?]',
     context: 'Personal project',
     tools: ['[MATERIAL / SOFTWARE / TOOL]'],
-    learning: ['[What would you like to try differently next time?]'],
+    challenges: '[What took more than one try?]',
+    result: '[What exists now, even if it is still unfinished?]',
+    learning: ['[What would you do differently if you picked this up tomorrow?]'],
     coverImage: '/assets/profile/student-study-laptop.webp',
     coverImageAlt: 'One cropped illustration of a student working at a laptop',
     coverFit: 'contain',
@@ -213,29 +269,32 @@ export const PROJECTS: ProjectItem[] = [
   {
     number: '03',
     slug: 'technical-experiment',
-    code: 'IMAGE SLOT // 03',
-    title: '[TECHNICAL EXPERIMENT TITLE]',
+    code: 'PROJECT NOTE / 03',
+    title: '[A TECHNICAL EXPERIMENT]',
     year: '[YEAR]',
     category: 'Technical experiment',
-    shortDescription: '[Describe a small thing you wanted to test, automate, or understand.]',
-    idea: '[What did you want to find out or make easier?]',
-    contribution: '[What did you implement, test, or troubleshoot yourself?]',
+    shortDescription: '[A small test to help you understand ...]',
+    idea: '[What were you hoping to understand or make easier?]',
+    problem: '[What was still unclear when you began?]',
+    approach: '[What did you test, change, and try again?]',
+    contribution: '[What did you build, debug, or figure out yourself?]',
     context: '[CLASS / LAB / SELF-DIRECTED]',
     tools: ['[PROGRAMMING LANGUAGE]', '[FRAMEWORK OR TOOL]'],
-    learning: ['[What worked, what did not, and what did you learn?]'],
-    coverImage:
-      'https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1800&q=85',
-    coverImageAlt: 'Sample still-life image; replace with your technical project',
+    challenges: '[Where did you get stuck, and what helped you get moving again?]',
+    result: '[What worked, what did not, or what is your next question?]',
+    learning: ['[What surprised you once you tried it for yourself?]'],
+    coverImage: '',
+    coverImageAlt: '[ADD A SCREENSHOT OR DIAGRAM FROM THIS EXPERIMENT]',
     galleryImages: [
       {
-        src: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1200&q=80',
-        caption: 'Sample image — replace with a screenshot or diagram',
-        placeholderLabel: '[ADD A SCREENSHOT OR DIAGRAM]',
+        src: '',
+        caption: '01 / NOTES',
+        placeholderLabel: '[ADD A NOTE, SKETCH, OR DIAGRAM]',
       },
       {
-        src: 'https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1200&q=80',
-        caption: 'Sample image — replace with another project detail',
-        placeholderLabel: '[ADD ANOTHER PROJECT DETAIL]',
+        src: '',
+        caption: '02 / TEST',
+        placeholderLabel: '[ADD A SCREENSHOT OF A TEST]',
       },
     ],
     videoUrl: '',
@@ -244,29 +303,32 @@ export const PROJECTS: ProjectItem[] = [
   {
     number: '04',
     slug: 'research-and-innovation',
-    code: 'IMAGE SLOT // 04',
-    title: '[RESEARCH / HACKATHON PROJECT]',
+    code: 'PROJECT NOTE / 04',
+    title: '[A TEAM PROJECT]',
     year: '[YEAR]',
-    category: 'Research & innovation',
-    shortDescription: '[Share a research question, team challenge, or early-stage idea.]',
-    idea: '[What question or opportunity did your team explore?]',
-    contribution: '[What was your role, and which part did you take ownership of?]',
+    category: 'Team project / competition',
+    shortDescription: '[A shared project for a class, club, or competition about ...]',
+    idea: '[What was the brief, question, or challenge?]',
+    problem: '[What did your team decide was worth solving?]',
+    approach: '[How did the group share ideas and turn one into a first version?]',
+    contribution: '[Which part was yours, and who did you work with?]',
     context: '[RESEARCH / HACKATHON / COMPETITION]',
     tools: ['[METHOD / TECHNOLOGY / TOOL]'],
-    learning: ['[What did collaboration or research teach you?]'],
-    coverImage:
-      'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1800&q=85',
-    coverImageAlt: 'Sample image; replace with an image from your research or event',
+    challenges: '[What got difficult, and how did the team respond?]',
+    result: '[What did the team make, share, or learn?]',
+    learning: ['[What did working with other people teach you?]'],
+    coverImage: '',
+    coverImageAlt: '[ADD A PHOTO OF THE TEAM OR THE WORK]',
     galleryImages: [
       {
-        src: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80',
-        caption: 'Sample image — replace with notes, sketches, or research',
-        placeholderLabel: '[ADD NOTES, SKETCHES, OR RESEARCH]',
+        src: '',
+        caption: '01 / THE BRIEF',
+        placeholderLabel: '[ADD NOTES OR SKETCHES FROM THE BRIEF]',
       },
       {
-        src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
-        caption: 'Sample image — replace with a result or team moment',
-        placeholderLabel: '[ADD A RESULT OR TEAM IMAGE]',
+        src: '',
+        caption: '02 / THE TEAM',
+        placeholderLabel: '[ADD A PHOTO OF THE TEAM OR WHAT YOU MADE]',
       },
     ],
     videoUrl: '',

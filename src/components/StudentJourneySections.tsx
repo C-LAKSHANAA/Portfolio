@@ -1,6 +1,7 @@
 import React from 'react';
 import { PORTFOLIO_PROFILE } from '../data/portfolio';
 import { useInView } from '../hooks/useInView';
+import { ImageWithFallback } from './MediaWithFallback';
 
 interface StudentSectionProps {
   reducedMotion: boolean;
@@ -40,15 +41,15 @@ export const AcademicSection: React.FC<StudentSectionProps> = ({ reducedMotion }
     >
       <SectionHeading
         number="03"
-        label="The classroom"
-        title={<>The shape of my <em>studies.</em></>}
-        note={`${academics.academicYear} · graduating ${academics.graduationYear}`}
+        label="At college"
+        title={<>What I&apos;m <em>studying.</em></>}
+        note={`Year ${academics.academicYear} · expected graduation ${academics.graduationYear}`}
         headingId="academic-heading"
       />
 
       <div className="academic-overview">
         <div className="academic-degree">
-          <span className="academic-label">Program / {academics.academicYear}</span>
+          <span className="academic-label">Currently in year {academics.academicYear}</span>
           <h3>{academics.degree}</h3>
           <p>{academics.department}</p>
         </div>
@@ -74,7 +75,7 @@ export const AcademicSection: React.FC<StudentSectionProps> = ({ reducedMotion }
 
       <div className="academic-lists">
         <div>
-          <p className="journal-label">Coursework on my mind</p>
+          <p className="journal-label">Classes on my mind</p>
           <ol className="indexed-list">
             {academics.coursework.map((course, index) => (
               <li key={course}><span>0{index + 1}</span>{course}</li>
@@ -82,7 +83,7 @@ export const AcademicSection: React.FC<StudentSectionProps> = ({ reducedMotion }
           </ol>
         </div>
         <div>
-          <p className="journal-label">Questions I&apos;m following</p>
+          <p className="journal-label">Questions I&apos;m exploring</p>
           <ol className="indexed-list">
             {academics.interests.map((interest, index) => (
               <li key={interest}><span>0{index + 1}</span>{interest}</li>
@@ -108,31 +109,46 @@ export const ExplorationSection: React.FC<StudentSectionProps> = ({ reducedMotio
         number="04"
         label="Learning in public"
         title={<>Trying things, <em>keeping notes.</em></>}
-        note="Skills / tools / current curiosities"
+        note={`Updated / ${PORTFOLIO_PROFILE.explorationUpdated}`}
         headingId="exploration-heading"
       />
 
       <div className="exploration-columns">
         <div className="exploration-column">
-          <p className="journal-label">Things I&apos;ve practiced</p>
+          <p className="journal-label">Currently learning</p>
           <ul className="indexed-list">
-            {PORTFOLIO_PROFILE.practicedSkills.map((skill, index) => (
-              <li key={skill}><span>0{index + 1}</span>{skill}</li>
+            {PORTFOLIO_PROFILE.currentlyLearning.map((item, index) => (
+              <li key={item}><span>0{index + 1}</span>{item}</li>
             ))}
           </ul>
         </div>
         <div className="exploration-column">
-          <p className="journal-label">Tools I&apos;ve used</p>
+          <p className="journal-label">Skills &amp; tools in practice</p>
           <ul className="indexed-list">
-            {PORTFOLIO_PROFILE.tools.map((tool, index) => (
-              <li key={tool}><span>0{index + 1}</span>{tool}</li>
+            {[...PORTFOLIO_PROFILE.practicedSkills, ...PORTFOLIO_PROFILE.tools].map((item, index) => (
+              <li key={`${item}-${index}`}><span>0{index + 1}</span>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="exploration-column">
+          <p className="journal-label">Questions I&apos;m curious about</p>
+          <ul className="indexed-list">
+            {PORTFOLIO_PROFILE.academics.interests.map((item, index) => (
+              <li key={item}><span>0{index + 1}</span>{item}</li>
             ))}
           </ul>
         </div>
         <div className="exploration-column exploration-column-learning">
-          <p className="journal-label">Currently exploring</p>
+          <p className="journal-label">Experiments &amp; next builds</p>
+          <p className="exploration-subheading">On my desk</p>
           <ul className="indexed-list">
-            {PORTFOLIO_PROFILE.currentlyLearning.map((item, index) => (
+            {PORTFOLIO_PROFILE.experiments.map((item, index) => (
+              <li key={item}><span>0{index + 1}</span>{item}</li>
+            ))}
+          </ul>
+          <p className="exploration-subheading">One day, soon</p>
+          <ul className="indexed-list">
+            {PORTFOLIO_PROFILE.nextBuilds.map((item, index) => (
               <li key={item}><span>0{index + 1}</span>{item}</li>
             ))}
           </ul>
@@ -156,27 +172,39 @@ export const CampusLifeSection: React.FC<StudentSectionProps> = ({ reducedMotion
         number="05"
         label="Around campus"
         title={<>Learning beyond <em>the syllabus.</em></>}
-        note="A record of things I take part in"
+        note="Clubs · workshops · events · people"
         headingId="campus-heading"
       />
 
       <div className="campus-intro">
         <p className="campus-lede">
-          College happens in the in-between moments, too. This is a place for the people,
-          communities, and experiments that shape my days outside class.
+          I want to remember the people, workshops, and small campus moments that never make
+          it onto a syllabus.
         </p>
-        <span className="academic-label">Clubs · Events · Making things together</span>
+        <span className="academic-label">Add a caption and a photo when you have one</span>
       </div>
-      <div className="activity-list">
+      <div className="campus-gallery">
         {PORTFOLIO_PROFILE.activities.map((activity, index) => (
-          <article className="activity-row" key={`${activity.category}-${index}`}>
-            <span className="activity-index">0{index + 1}</span>
-            <div className="activity-main">
+          <article className={`campus-story campus-story-${index + 1}`} key={`${activity.category}-${index}`}>
+            <div className="campus-story-visual">
+              <ImageWithFallback
+                src={activity.image}
+                alt={activity.imageAlt ?? `${activity.category} — ${activity.title}`}
+                className="campus-story-image"
+                fallback={
+                  <span className="campus-story-photo-prompt">
+                    [ADD A PHOTO: {activity.category.replace(/^\[|\]$/g, '')}]
+                  </span>
+                }
+              />
+              <span className="campus-story-frame-number">PHOTO / 0{index + 1}</span>
+            </div>
+            <div className="campus-story-caption">
               <p className="activity-category">{activity.category}</p>
               <h3>{activity.title}</h3>
               <p className="activity-detail">{activity.detail}</p>
+              <span className="activity-period">{activity.period}</span>
             </div>
-            <span className="activity-period">{activity.period}</span>
           </article>
         ))}
       </div>
@@ -184,34 +212,69 @@ export const CampusLifeSection: React.FC<StudentSectionProps> = ({ reducedMotion
   );
 };
 
-export const AchievementsSection: React.FC<StudentSectionProps> = ({ reducedMotion }) => {
+export const JourneyTimelineSection: React.FC<StudentSectionProps> = ({ reducedMotion }) => {
   const { ref, inView } = useInView(0.08);
+  const [activeMoment, setActiveMoment] = React.useState<number | null>(0);
+  const moments = [
+    ...PORTFOLIO_PROFILE.journey,
+    ...PORTFOLIO_PROFILE.activities.map(({ category, title, period, detail }) => ({
+      category,
+      title,
+      period,
+      detail,
+    })),
+    ...PORTFOLIO_PROFILE.achievements.map(({ category, title, year, detail, organization }) => ({
+      category,
+      title,
+      period: year,
+      detail: `${detail} (${organization})`,
+    })),
+  ];
 
   return (
     <section
-      id="achievements-section"
+      id="timeline-section"
       ref={ref}
-      aria-labelledby="achievements-heading"
-      className={`achievements-section section-wrap ${revealClass(inView, reducedMotion)}`}
+      aria-labelledby="timeline-heading"
+      className={`journey-timeline-section section-wrap ${revealClass(inView, reducedMotion)}`}
     >
       <SectionHeading
         number="06"
-        label="Little milestones"
-        title={<>Things worth <em>remembering.</em></>}
-        note="Awards / courses / moments"
-        headingId="achievements-heading"
+        label="The timeline"
+        title={<>Moments from my<br /><em>college years.</em></>}
+        note="Pick a year or term to open a note"
+        headingId="timeline-heading"
       />
 
-      <div className="milestone-list">
-        {PORTFOLIO_PROFILE.achievements.map((milestone, index) => (
-          <article className="milestone-row" key={`${milestone.category}-${index}`}>
-            <span className="milestone-index">0{index + 1}</span>
-            <span className="milestone-category">{milestone.category}</span>
-            <h3>{milestone.title}</h3>
-            <span className="milestone-organization">{milestone.organization}</span>
-            <span className="milestone-year">{milestone.year}</span>
-          </article>
-        ))}
+      <div className="journey-timeline">
+        {moments.map((moment, index) => {
+          const isActive = activeMoment === index;
+          const noteId = `journey-note-${index + 1}`;
+
+          return (
+            <article className={`journey-moment${isActive ? ' is-active' : ''}`} key={`${moment.category}-${index}`}>
+              <span className="journey-moment-marker" aria-hidden="true" />
+              <button
+                type="button"
+                className="journey-moment-trigger"
+                aria-expanded={isActive}
+                aria-controls={noteId}
+                onClick={() => setActiveMoment(isActive ? null : index)}
+              >
+                <span className="journey-moment-index">0{index + 1}</span>
+                <span className="journey-moment-main">
+                  <span className="journey-moment-category">{moment.category}</span>
+                  <span className="journey-moment-title">{moment.title}</span>
+                </span>
+                <span className="journey-moment-period">{moment.period}</span>
+                <span className="journey-moment-toggle" aria-hidden="true">{isActive ? '−' : '+'}</span>
+              </button>
+              <div id={noteId} className="journey-moment-note" hidden={!isActive}>
+                <p>{moment.detail}</p>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

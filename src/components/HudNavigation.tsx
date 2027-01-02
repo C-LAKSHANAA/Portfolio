@@ -15,8 +15,8 @@ interface HudNavigationProps {
 }
 
 const NAV_ITEMS: { id: SectionChapter; label: string }[] = [
-  { id: 'selected-works', label: 'Work' },
-  { id: 'academic-section', label: 'Academics' },
+  { id: 'selected-works', label: 'Projects' },
+  { id: 'academic-section', label: 'College' },
   { id: 'journey-section', label: 'Journey' },
   { id: 'about-section', label: 'About' },
   { id: 'contact-section', label: 'Contact' },
@@ -40,8 +40,8 @@ export const HudNavigation: React.FC<HudNavigationProps> = ({
           aria-current={activeSection === 'hero' ? 'location' : undefined}
           className="site-brand"
         >
-          <span className="brand-mark">{PORTFOLIO_PROFILE.name}</span>
-          <sup className="brand-registration">PORTFOLIO</sup>
+          <span className="brand-mark">{PORTFOLIO_PROFILE.preferredName}</span>
+          <sup className="brand-registration">STUDENT</sup>
         </a>
 
         <nav aria-label="Primary Navigation" className="site-nav">
@@ -66,7 +66,7 @@ export const HudNavigation: React.FC<HudNavigationProps> = ({
           href="#contact-section"
           onClick={(e) => handleLinkClick(e, 'contact-section')}
         >
-          <span>Say hello</span><i aria-hidden="true">→</i>
+          <span>Write to me</span><i aria-hidden="true">→</i>
         </a>
       </div>
     </header>

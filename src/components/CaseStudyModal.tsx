@@ -121,15 +121,41 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
               </div>
             </div>
 
-            <div className="space-y-4 pt-4 border-t border-[#c78c5e]/20 text-sm text-[#f1e9dc]/75 leading-relaxed font-light">
-              <div className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#b9a38f]">
-                01 // IDEA / QUESTION
-              </div>
-              <p>{project.idea}</p>
-
-              <div className="pt-2">
+            <div className="space-y-5 pt-4 border-t border-[#c78c5e]/20 text-sm text-[#f1e9dc]/75 leading-relaxed font-light">
+              <div>
                 <div className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#b9a38f] mb-1.5">
-                  02 // WHAT I LEARNED
+                  01 // ORIGINAL IDEA
+                </div>
+                <p>{project.idea}</p>
+              </div>
+              <div>
+                <div className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#b9a38f] mb-1.5">
+                  02 // THE PROBLEM
+                </div>
+                <p>{project.problem}</p>
+              </div>
+              <div>
+                <div className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#b9a38f] mb-1.5">
+                  03 // MY APPROACH
+                </div>
+                <p>{project.approach}</p>
+              </div>
+              <div>
+                <div className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#b9a38f] mb-1.5">
+                  04 // CHALLENGES
+                </div>
+                <p>{project.challenges}</p>
+              </div>
+              <div>
+                <div className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#b9a38f] mb-1.5">
+                  05 // WHAT CAME OF IT
+                </div>
+                <p>{project.result}</p>
+              </div>
+
+              <div className="pt-2 border-t border-[#c78c5e]/20">
+                <div className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#b9a38f] mb-1.5">
+                  06 // WHAT I LEARNED
                 </div>
                 <ul className="space-y-1.5 font-mono-tech text-xs text-[#f1e9dc]/85">
                   {project.learning.map((item, i) => (
@@ -161,10 +187,10 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 src={project.coverImage}
                 alt={project.coverImageAlt}
                 className={project.coverFit === 'contain' ? 'w-full h-full object-contain block' : undefined}
-                fallback={<div className="project-fallback project-fallback-1" />}
+                fallback={<div className={`project-fallback project-fallback-${Number(project.number)}`} />}
               />
               <div className="absolute top-3 left-3 font-mono-tech text-[10px] tracking-[0.14em] uppercase px-2 py-1 bg-[#15120f]/80 border border-[#c78c5e]/30 text-[#f1e9dc]">
-                SAMPLE IMAGE / REPLACE WITH YOURS
+                PROJECT IMAGE / ADD YOUR OWN
               </div>
             </div>
 
@@ -181,15 +207,8 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                       alt={img.caption}
                       fallback={
                         <div className="w-full h-full p-4 flex flex-col justify-between">
-                          <div className="flex items-center justify-between font-mono-tech text-[10px] tracking-[0.14em] uppercase text-[#b9a38f]">
-                            <span>STILL PLATE</span>
-                            <span className="text-[#c78c5e]">●</span>
-                          </div>
-                          <div className="font-mono-tech text-xs text-[#f1e9dc]/80 text-center px-2">
+                          <div className="font-mono-tech text-xs text-[#f1e9dc]/80 text-center px-2 m-auto">
                             {img.placeholderLabel}
-                          </div>
-                          <div className="font-mono-tech text-[10px] text-[#b9a38f]">
-                            {img.caption}
                           </div>
                         </div>
                       }
@@ -232,7 +251,6 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
           >
             ← PREV PROJECT
           </button>
-          <span className="hidden sm:inline text-[#b9a38f]">[STUDENT PROJECT]</span>
           <button
             type="button"
             onClick={onNext}
